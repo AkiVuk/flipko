@@ -46,21 +46,22 @@ export function env(name: keyof typeof serverEnv): string | undefined {
 }
 
 /**
- * Vrlo jednostavno ograničenje po IP adresi (po instanci servera). Dovoljno za start; kasnije Upstash/Vercel KV.
+ * Vrlo jednostavno ograničenje broja zahteva (po instanci servera). Dovoljno za start; kasnije Upstash/Vercel KV.
+ * `id` = forma + IP, npr. `contact:1.2.3.4`, da svaka forma ima svoj brojač.
  * Istekli unosi se povremeno brišu da mapa ne raste bez kraja.
  */
 const hits = new Map<string, { n: number; t: number }>();
 const MAX_TRACKED = 10_000;
 
-export function rateLimited(ip: string, max = 5, windowMs = 60_000): boolean {
+export function rateLimited(id: string, max = 5, windowMs = 60_000): boolean {
   const now = Date.now();
   if (hits.size > MAX_TRACKED) {
     for (const [key, h] of hits) if (now - h.t > windowMs) hits.delete(key);
     if (hits.size > MAX_TRACKED) hits.clear();
   }
-  const h = hits.get(ip);
+  const h = hits.get(id);
   if (!h || now - h.t > windowMs) {
-    hits.set(ip, { n: 1, t: now });
+    hits.set(id, { n: 1, t: now });
     return false;
   }
   h.n += 1;

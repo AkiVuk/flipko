@@ -8,7 +8,7 @@ import { site } from "../../lib/site";
 export const prerender = false;
 
 export const POST: APIRoute = async ({ request, clientAddress, redirect }) => {
-  if (rateLimited(clientAddress ?? "unknown")) {
+  if (rateLimited(`waitlist:${clientAddress ?? "unknown"}`)) {
     return wantsJson(request)
       ? json({ ok: false, error: "Previše pokušaja. Probaj ponovo za minut." }, 429)
       : redirect("/?lista=greska#lista", 303);

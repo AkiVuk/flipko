@@ -8,7 +8,7 @@ import { site } from "../../lib/site";
 export const prerender = false;
 
 export const POST: APIRoute = async ({ request, clientAddress, redirect }) => {
-  if (rateLimited(clientAddress ?? "unknown", 3)) {
+  if (rateLimited(`contact:${clientAddress ?? "unknown"}`, 3)) {
     return wantsJson(request)
       ? json({ ok: false, error: "Previše poruka. Probaj ponovo za minut." }, 429)
       : redirect("/o-nama?kontakt=greska#kontakt", 303);
