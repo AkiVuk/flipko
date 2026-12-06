@@ -1,0 +1,131 @@
+---
+import Base from "../layouts/Base.astro";
+import Phone from "../components/Phone.astro";
+import { site } from "../lib/site";
+
+const steps = [
+  { n: "01", title: "Prepoznavanje predmeta", screens: ["kamera", "prepoznavanje"],
+    captions: ["Slikaš predmet", "AI prepoznaje šta je"],
+    text: `AI model analizira fotografiju i određuje šta je predmet, brend ili proizvođača, model kad je vidljiv, materijal i stanje. Ako nije siguran, to ti jasno kaže i traži još jednu fotografiju – na primer etikete ili serijskog broja.` },
+  { n: "02", title: "Procena cene za tvoje tržište", screens: ["procena"],
+    text: `Procenu pravimo iz dva izvora: AI procene zasnovane na opštem znanju o tržištu i prodajnih cena koje korisnici ${site.nameGen} sami prijave posle prodaje. Što više ljudi prijavi prodaju, procene postaju tačnije. Uz svaku procenu vidiš i koliko smo sigurni: nisko, srednje ili visoko.` },
+  { n: "03", title: "Oglas spreman za objavu", screens: ["oglas"],
+    text: `Dobiješ naslov, opis i predlog kategorije na srpskom, hrvatskom, bosanskom, crnogorskom, slovenačkom ili makedonskom. Sve možeš da izmeniš pre kopiranja. Oglas objavljuješ sam, na oglasniku ili aplikaciji koju već koristiš.` },
+  { n: "04", title: "Prijavi prodaju (opciono)", screens: ["prodaja"],
+    text: `Kad prodaš, upiši za koliko i gde. Tako pratiš svoju zaradu, a procene postaju bolje za sve. Prijavljene cene koristimo samo zbirno i anonimno.` },
+] as const;
+
+const good = [
+  "Brendiranu odeću, obuću i torbe",
+  "Elektroniku, telefone i aparate",
+  "Alat, sportsku opremu i bicikle",
+  "Knjige, ploče, igračke i igrice",
+];
+
+const careful = [
+  "Antikvitetima, umetninama i nakitom – traži stručnu procenu",
+  "Retkim kolekcionarskim primercima",
+  "Ručno rađenim i unikatnim predmetima",
+  "Oštećenim stvarima čiji kvar se ne vidi na slici",
+];
+
+const tips = [
+  ["Dobro svetlo", "Dnevna svetlost i jednobojna pozadina daju najbolje rezultate."],
+  ["Slikaj etiketu", "Logo, etiketa ili model na poleđini mnogo povećavaju tačnost."],
+  ["Pokaži mane", "Fleke, ogrebotine i oštećenja menjaju cenu – neka budu na slici."],
+  ["Dodaj detalje", "Veličina, godište ili šta je u kompletu – upiši ako znaš."],
+];
+---
+<Base title="Kako radi" active="kako" description={`Kako ${site.name} prepoznaje predmete, kako pravi procenu cene i u čemu je dobar, a u čemu nije.`}>
+  <div class="dots border-b-[1.5px] border-ink">
+    <section class="mx-auto flex max-w-[880px] flex-col gap-[18px] px-6 pt-12 md:pt-[72px] pb-14">
+      <span data-reveal="up" class="pill !bg-lime">Kako radi</span>
+      <h1 data-reveal="up" style="--d:100ms" class="h1-sm">Šta se dešava kad slikaš predmet.</h1>
+      <p data-reveal="up" style="--d:220ms" class="lead">Bez tajni: evo tačno kako {site.name} dolazi do procene i šta od njega možeš da očekuješ.</p>
+    </section>
+  </div>
+
+  <section class="container-x flex flex-col gap-5 pt-12 md:pt-[72px] pb-14 md:pb-[88px]">
+    {steps.map((s) => "captions" in s ? (
+      /* Korak sa više ekrana: pojavi se odmah; na većim ekranima se kartica prikači i ekrani se smenjuju
+         dok skroluješ, pa tek onda ide sledeći korak (vidi initScrolly u lib/motion.ts). */
+      <div data-scrolly class="scrolly">
+        <div data-scrolly-sticky class="scrolly-sticky">
+          <div class="scrolly-card card anim-enter flex flex-wrap items-center gap-x-10 gap-y-7 p-6 sm:p-9 transition duration-300 hover:-translate-y-1 hover:shadow-[12px_12px_0_var(--color-ink)]">
+            <span class="flex-[0_0_90px] font-display text-[56px] leading-none font-bold">{s.n}</span>
+            <div class="scrolly-text flex flex-[1_1_420px] flex-col gap-2.5">
+              <h2 class="text-[26px] font-semibold">{s.title}</h2>
+              <p class="text-[17px] leading-[1.6] text-body">{s.text}</p>
+              <ol class="mt-3 flex flex-col gap-2.5">
+                {s.captions.map((c, i) => (
+                  <li data-scrolly-label class="scrolly-label is-active"><span class="scrolly-num">{i + 1}</span>{c}</li>
+                ))}
+              </ol>
+              <div class="scrolly-bar" aria-hidden="true"><span data-scrolly-bar></span></div>
+            </div>
+            <div class="scrolly-stage flex flex-[1_1_280px] flex-wrap justify-center gap-5">
+              {s.screens.map((sc) => (
+                <div data-scrolly-item class="scrolly-item is-active">
+                  <Phone screen={sc} class="anim-float" />
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+        <div class="scrolly-spacer" aria-hidden="true"></div>
+      </div>
+    ) : (
+      <div data-reveal="up">
+        <div class="card flex flex-wrap items-center gap-x-10 gap-y-7 p-6 sm:p-9 transition duration-300 hover:-translate-y-1 hover:shadow-[12px_12px_0_var(--color-ink)]">
+          <span data-reveal="left" style="--d:150ms" class="flex-[0_0_90px] font-display text-[56px] leading-none font-bold">{s.n}</span>
+          <div data-reveal="up" style="--d:250ms" class="flex flex-[1_1_420px] flex-col gap-2.5">
+            <h2 class="text-[26px] font-semibold">{s.title}</h2>
+            <p class="text-[17px] leading-[1.6] text-body">{s.text}</p>
+          </div>
+          <div class="flex flex-[1_1_280px] flex-wrap justify-center gap-5">
+            {s.screens.map((sc, i) => (
+              <div data-reveal="phone" style={`--d:${350 + i * 180}ms; --r:${i % 2 ? -5 : 5}deg`}>
+                <Phone screen={sc} class="anim-float" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    ))}
+  </section>
+
+  <section class="bg-ink px-6 py-14 md:py-[88px] text-white">
+    <div class="mx-auto flex max-w-[1200px] flex-col gap-9">
+      <h2 data-reveal="up" class="font-display text-[clamp(32px,4vw,48px)] font-bold tracking-[-0.03em]">U čemu je {site.name} dobar, a u čemu nije.</h2>
+      <div class="grid grid-cols-[repeat(auto-fit,minmax(min(320px,100%),1fr))] gap-5">
+        <div data-reveal="left" style="--d:120ms" class="flex flex-col gap-3.5 rounded-3xl border-[1.5px] border-lime p-6 sm:p-[30px]">
+          <h3 class="text-[22px] font-semibold text-lime">Radi odlično za</h3>
+          <ul class="list-disc pl-5 leading-[1.9] text-[#e4e4e4]">
+            {good.map((t, i) => <li data-reveal="up" style={`--d:${400 + i * 90}ms`}>{t}</li>)}
+          </ul>
+        </div>
+        <div data-reveal="right" style="--d:240ms" class="flex flex-col gap-3.5 rounded-3xl border-[1.5px] border-amber p-6 sm:p-[30px]">
+          <h3 class="text-[22px] font-semibold text-amber">Budi oprezan sa</h3>
+          <ul class="list-disc pl-5 leading-[1.9] text-[#e4e4e4]">
+            {careful.map((t, i) => <li data-reveal="up" style={`--d:${520 + i * 90}ms`}>{t}</li>)}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-x flex flex-col gap-8 py-14 md:py-[88px]">
+    <h2 data-reveal="up" class="font-display text-[clamp(32px,4vw,48px)] font-bold tracking-[-0.03em]">Saveti za bolju procenu.</h2>
+    <div class="grid grid-cols-[repeat(auto-fit,minmax(min(240px,100%),1fr))] gap-4">
+      {tips.map(([t, d], i) => (
+        <div data-reveal="up" style={`--d:${i * 110}ms`}>
+          <div class="card-sm lift flex h-full flex-col gap-2"><h3 class="text-lg font-semibold">{t}</h3><p class="text-[15px] leading-relaxed text-body">{d}</p></div>
+        </div>
+      ))}
+    </div>
+    <div data-reveal="scale" class="flex flex-wrap items-center justify-between gap-5 rounded-[28px] border-2 border-ink bg-lime p-6 sm:p-9 shadow-[12px_12px_0_var(--color-ink)]">
+      <p class="font-display text-[28px] font-bold">Spreman da probaš?</p>
+      <a href="/#lista" class="btn btn-dark btn-flat">Prijavi se za rani pristup</a>
+    </div>
+  </section>
+</Base>

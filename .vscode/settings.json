@@ -1,0 +1,8 @@
+{
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "[astro]": { "editor.defaultFormatter": "astro-build.astro-vscode" },
+  "files.associations": { "*.css": "tailwindcss" },
+  "deno.enablePaths": ["supabase/functions"],
+  "typescript.tsdk": "node_modules/typescript/lib"
+}

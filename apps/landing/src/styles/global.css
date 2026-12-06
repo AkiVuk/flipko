@@ -1,0 +1,292 @@
+@import "tailwindcss";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/space-grotesk/500.css";
+@import "@fontsource/space-grotesk/700.css";
+
+/* ---------- Dizajn tokeni (iste vrednosti kao na dizajn platnu) ---------- */
+@theme {
+  --color-ink: #121212;
+  --color-paper: #f4f3ef;
+  --color-lime: #c6f432;
+  --color-amber: #ffb020;
+  --color-sand: #ecEAE3;
+  --color-line: #cfcac0;
+  --color-body: #3a3a3a;
+  --color-muted: #555555;
+  --color-soft: #cfcfcf;
+  --color-profit: #2e7d32;
+  --color-warn: #8a5a00;
+  --color-bad: #8a2e2e;
+
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Inter", sans-serif;
+}
+
+/* ---------- Osnova ---------- */
+@layer base {
+  html { scroll-behavior: smooth; }
+  /* Lenis sam radi meki skrol; zajedno sa scroll-behavior bi se "borili" */
+  html.lenis { scroll-behavior: auto; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { @apply bg-paper text-ink font-sans antialiased; }
+  /* Linkovi u tekstu su uvek podvučeni; na hover podvlaka postane deblja */
+  a { @apply text-ink; text-decoration-thickness: 1.5px; text-underline-offset: 3px; transition: color 0.15s, text-decoration-thickness 0.15s; }
+  a:hover { color: var(--color-body); text-decoration-thickness: 3px; }
+  :focus-visible { outline: 3px solid var(--color-ink); outline-offset: 3px; }
+  /* Na tamnoj pozadini crni okvir fokusa se ne vidi */
+  .bg-ink :focus-visible, footer :focus-visible { outline-color: var(--color-lime); }
+  button, summary, select, label[for] { cursor: pointer; }
+  button:disabled { cursor: not-allowed; opacity: 0.6; }
+}
+
+/* ---------- Ponovljivi stilovi ---------- */
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-[1200px] px-6; }
+  .dots {
+    background-image: radial-gradient(var(--color-line) 1.2px, transparent 1.2px);
+    background-size: 22px 22px;
+  }
+  .eyebrow { @apply text-sm font-bold tracking-[0.08em] text-muted; }
+  .h1 { @apply font-display font-bold leading-[0.98] tracking-[-0.035em] text-[clamp(44px,6.4vw,84px)]; }
+  .h1-sm { @apply font-display font-bold leading-[1.05] tracking-[-0.03em] text-[clamp(38px,5vw,64px)]; }
+  .h2 { @apply font-display font-bold leading-[1.02] tracking-[-0.03em] text-[clamp(34px,4.4vw,58px)]; }
+  .lead { @apply text-lg md:text-xl leading-relaxed text-body; }
+
+  /*
+   * Dugmad: ivica + „tvrda“ senka + strelica, da se odmah vidi da su klikabilna (i na telefonu, bez hovera).
+   * Hover: dugme se podigne i strelica pomeri. Klik: dugme se „utisne“ u senku.
+   * Boja senke: --btn-shadow (npr. na limeta pozadini: class="btn btn-dark [--btn-shadow:#fff]").
+   * Bez strelice: .btn-noarrow
+   */
+  .btn {
+    @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full border-2 border-ink px-6 py-3.5 text-base font-semibold no-underline select-none;
+    --btn-shadow: var(--color-ink);
+    box-shadow: 4px 4px 0 var(--btn-shadow);
+    transition: transform 0.15s var(--ease-out), box-shadow 0.15s var(--ease-out), background-color 0.15s, color 0.15s;
+  }
+  .btn::after {
+    content: ""; flex: none; width: 1.1em; height: 1.1em; background-color: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+    transition: transform 0.2s var(--ease-out);
+  }
+  .btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--btn-shadow); }
+  .btn:hover::after { transform: translateX(3px); }
+  .btn:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--btn-shadow); }
+  .btn:disabled { transform: none; box-shadow: 4px 4px 0 var(--btn-shadow); }
+  .btn-noarrow::after { display: none; }
+  /* Bez senke (dugmad za prijavu): zadržava ivicu, strelicu i podizanje na hover */
+  .btn-flat, .btn-flat:hover, .btn-flat:active, .btn-flat:disabled { box-shadow: none; }
+  .btn-flat:active { transform: translate(0, 1px); }
+  .btn-dark { @apply bg-ink text-white hover:text-white; --btn-shadow: var(--color-lime); }
+  .btn-outline { @apply bg-white text-ink hover:bg-lime hover:text-ink; }
+  .btn-lime { @apply bg-lime text-ink hover:bg-white hover:text-ink; }
+
+  /* Link sa strelicom („Sva pitanja“, „Detaljno objašnjenje“) */
+  .link-arrow { @apply inline-flex min-h-11 items-center gap-1.5 font-semibold underline decoration-2 underline-offset-4; }
+  .link-arrow::after {
+    content: ""; flex: none; width: 1.1em; height: 1.1em; background-color: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+    transition: transform 0.2s var(--ease-out);
+  }
+  .link-arrow:hover::after { transform: translateX(4px); }
+
+  .pill { @apply inline-flex items-center gap-2.5 self-start rounded-full border-[1.5px] border-ink bg-white px-3.5 py-2 text-sm font-semibold; }
+  .card { @apply rounded-[28px] border-[1.5px] border-ink bg-white; }
+  .card-sm { @apply rounded-[20px] border-[1.5px] border-ink bg-white p-6; }
+  .lift { @apply transition duration-200 hover:-translate-y-1 hover:shadow-[6px_6px_0_var(--color-ink)]; }
+
+  /* FAQ: ceo red pitanja je klikabilan, sa +/× ikonicom desno */
+  .faq { @apply rounded-[18px] border-[1.5px] border-ink bg-white; transition: box-shadow 0.2s var(--ease-out); }
+  .faq:hover, .faq[open] { box-shadow: 4px 4px 0 var(--color-ink); }
+  .faq > summary { @apply flex items-center justify-between gap-4 rounded-[16px] px-5 py-4 text-[17px] font-semibold sm:px-6 sm:py-5 sm:text-lg; list-style: none; }
+  .faq > summary::-webkit-details-marker { display: none; }
+  .faq > summary::after {
+    content: ""; flex: none; width: 34px; height: 34px; border-radius: 999px;
+    border: 1.5px solid var(--color-ink); background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23121212' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") center / 16px no-repeat;
+    transition: transform 0.25s var(--ease-out), background-color 0.2s;
+  }
+  .faq:hover > summary::after { background-color: var(--color-lime); }
+  .faq[open] > summary::after { transform: rotate(45deg); background-color: var(--color-lime); }
+  .faq > p { @apply px-5 pb-4 leading-relaxed text-body sm:px-6 sm:pb-5; }
+
+  .field { @apply flex flex-col gap-1.5; }
+  .field > label { @apply text-sm font-semibold; }
+  .input { @apply rounded-[14px] border-[1.5px] border-ink bg-paper px-4 py-3.5 text-base transition-colors hover:bg-white focus:bg-white; }
+
+  .sr-only-x { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* Pravni tekst */
+  .legal h2 { @apply mt-10 mb-3 font-display text-[26px] font-bold; }
+  .legal p, .legal li { @apply text-base leading-[1.7] text-body; }
+  .legal p { @apply mb-3; }
+  .legal ul { @apply mb-3 list-disc pl-6; }
+  .legal strong { @apply text-ink; }
+}
+
+/* ---------- Animacije (vidi src/lib/motion.ts) ----------
+ * Elementi sa data-reveal se sakrivaju samo kad JS radi (klasa .js na <html>),
+ * pa bez JavaScripta stranica izgleda normalno. Kašnjenje: style="--d:200ms".
+ */
+:root { --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1); --ease-back: cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+.js [data-reveal] {
+  transition: opacity 0.7s var(--ease-out), transform 0.8s var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
+.js [data-reveal]:not(.is-in) { opacity: 0; }
+.js [data-reveal="up"]:not(.is-in) { transform: translateY(40px); }
+.js [data-reveal="left"]:not(.is-in) { transform: translateX(-48px); }
+.js [data-reveal="right"]:not(.is-in) { transform: translateX(48px); }
+.js [data-reveal="scale"]:not(.is-in) { transform: scale(0.92); }
+.js [data-reveal="phone"]:not(.is-in) { transform: translateY(70px) rotate(var(--r, 4deg)); }
+.js [data-reveal="phone"] { transition-duration: 0.9s, 1s; transition-timing-function: var(--ease-out), var(--ease-back); }
+
+/* Zaglavlje prati skrol (sticky). Kad se odskroluje dobije punu ivicu; na telefonu se sklanja
+ * dok skroluješ nadole i vraća čim kreneš nagore (da ne zauzima pola ekrana). Vidi motion.ts. */
+html { scroll-padding-top: 96px; }
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: color-mix(in srgb, var(--color-paper) 92%, transparent);
+  backdrop-filter: blur(10px);
+  transition: transform 0.3s var(--ease-out), border-color 0.2s;
+}
+.site-header.is-scrolled { border-bottom-color: var(--color-ink); }
+.site-header.is-hidden { transform: translateY(-100%); }
+@media (prefers-reduced-motion: reduce) { .site-header { transition: none; } }
+
+/* Mobilni meni (Header.astro). Bez JS-a: .mobile-bar sakriven, meni vidljiv i prelomljen. */
+.mobile-bar { display: none; }
+.menu-toggle {
+  display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px;
+  border: 2px solid var(--color-ink); border-radius: 999px; background: #fff; cursor: pointer;
+  transition: background-color 0.15s;
+}
+.menu-toggle:hover, .menu-toggle[aria-expanded="true"] { background: var(--color-lime); }
+.menu-icon { position: relative; width: 18px; height: 14px; }
+.menu-icon > span {
+  position: absolute; left: 0; width: 100%; height: 2px; border-radius: 2px; background: var(--color-ink);
+  transition: transform 0.25s var(--ease-out), opacity 0.2s, top 0.25s var(--ease-out);
+}
+.menu-icon > span:nth-child(1) { top: 0; }
+.menu-icon > span:nth-child(2) { top: 6px; }
+.menu-icon > span:nth-child(3) { top: 12px; }
+[aria-expanded="true"] .menu-icon > span:nth-child(1) { top: 6px; transform: rotate(45deg); }
+[aria-expanded="true"] .menu-icon > span:nth-child(2) { opacity: 0; }
+[aria-expanded="true"] .menu-icon > span:nth-child(3) { top: 6px; transform: rotate(-45deg); }
+
+@media (max-width: 767px) {
+  .js .mobile-bar { display: flex; }
+  .js .main-nav { display: none; }
+  .js .main-nav.is-open {
+    display: flex; flex-direction: column; align-items: stretch; flex-wrap: nowrap;
+    width: 100%; gap: 4px; padding: 6px 0 14px; font-size: 17px;
+    animation: m-menu 0.25s var(--ease-out);
+  }
+  .js .main-nav.is-open > a:not(.btn) { min-height: 48px; display: flex; align-items: center; padding: 10px 16px; border-radius: 14px; }
+  .js .main-nav.is-open > .btn { margin: 8px 0 0; width: 100%; min-height: 52px; }
+}
+@keyframes m-menu { from { opacity: 0; transform: translateY(-8px); } }
+@media (prefers-reduced-motion: reduce) { .main-nav.is-open, .menu-icon > span, .menu-toggle { animation: none; transition: none; } }
+
+/* ---------- Responsive: telefoni ----------
+ * Ilustracije telefona su 280 × 580 px; na uskim ekranima (< 640 px) ih smanjujemo da stanu u kartice. */
+@media (max-width: 639px) {
+  .phone { zoom: 0.8; }
+}
+
+/* Kratko isticanje forme kad te dugme „Prijavi se“ dovede do nje (vidi scrollToAnchor u motion.ts) */
+@keyframes m-flash {
+  0% { outline: 3px solid var(--color-ink); outline-offset: 0; }
+  100% { outline: 3px solid transparent; outline-offset: 16px; }
+}
+.anchor-flash { animation: m-flash 0.9s var(--ease-out) 2; }
+
+/* Kako radi – korak sa više ekrana (data-scrolly, vidi initScrolly u motion.ts).
+ * Bez JS-a i na manjim ekranima: oba telefona jedan do drugog, odmah. Sa .is-on (≥ 1100 px i staje u visinu): kartica se
+ * prikači ispod zaglavlja; tekst i prvi telefon su odmah tu, a drugi telefon se pojavi pored dok skroluješ. */
+@keyframes m-enter { from { opacity: 0; transform: translateY(24px); } }
+.anim-enter { animation: m-enter 0.6s var(--ease-out) both; }
+
+.scrolly-label { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; color: var(--color-ink); transition: color 0.3s; }
+.scrolly-num {
+  display: inline-flex; align-items: center; justify-content: center; flex: none; width: 28px; height: 28px;
+  border: 1.5px solid var(--color-ink); border-radius: 999px; background: var(--color-lime);
+  font-family: var(--font-display); font-size: 13px; font-weight: 700; transition: background-color 0.3s;
+}
+.scrolly-bar, .scrolly-spacer { display: none; }
+
+.scrolly.is-on .scrolly-sticky { position: sticky; top: 96px; }
+.scrolly.is-on .scrolly-spacer { display: block; height: 90vh; }
+/* Sve u jednom redu da kartica stane na ekran; telefoni se smanje prema visini prozora (JS: --scrolly-zoom) */
+.scrolly.is-on .scrolly-card { flex-wrap: nowrap; }
+.scrolly.is-on .scrolly-text { min-width: 0; }
+.scrolly.is-on .scrolly-stage { flex: none; flex-wrap: nowrap; }
+.scrolly.is-on .scrolly-item {
+  zoom: var(--scrolly-zoom, 0.85);
+  transition: opacity 0.45s var(--ease-out), transform 0.6s var(--ease-back);
+}
+/* Drugi telefon čeka svoje mesto (prostor je rezervisan, pa se ništa ne pomera) i uleti zdesna */
+.scrolly.is-on .scrolly-item:not(.is-active) { opacity: 0; transform: translateX(70px) rotate(6deg) scale(0.95); pointer-events: none; }
+.scrolly.is-on .scrolly-label:not(.is-active) { color: var(--color-muted); }
+.scrolly.is-on .scrolly-label:not(.is-active) .scrolly-num { background: #fff; }
+.scrolly.is-on .scrolly-bar { display: block; max-width: 260px; height: 6px; margin-top: 4px; overflow: hidden; border-radius: 999px; background: #e6e3dc; }
+.scrolly-bar > span { display: block; height: 100%; background: var(--color-ink); transform: scaleX(0); transform-origin: left; }
+@media (prefers-reduced-motion: reduce) { .scrolly-item, .scrolly-label, .scrolly-num { transition: none !important; } }
+
+/* Traka napretka čitanja */
+.scroll-progress {
+  position: fixed; inset: 0 0 auto 0; z-index: 60; height: 5px;
+  background: var(--color-lime); border-bottom: 1.5px solid var(--color-ink);
+  transform: scaleX(0); transform-origin: left;
+}
+
+/* Animacije unutar ilustracija telefona – pokreću se kad se telefon pojavi (.is-in) */
+@keyframes m-pop { from { opacity: 0; transform: translateY(10px) scale(0.96); } }
+@keyframes m-grow { from { width: 0; } }
+@keyframes m-scan { from { transform: translateY(-95px); } to { transform: translateY(75px); } }
+@keyframes m-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(0.86); } }
+@keyframes m-check { 0% { opacity: 0; transform: scale(0.3) rotate(-25deg); } 70% { transform: scale(1.12); } }
+@keyframes m-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+.is-in .anim-pop { animation: m-pop 0.55s var(--ease-out) both; animation-delay: calc(600ms + var(--i, 0) * 280ms); }
+.is-in .anim-bar { animation: m-grow 1.3s var(--ease-out) 900ms both; }
+.is-in .anim-scan { animation: m-scan 2.2s ease-in-out 600ms infinite alternate both; }
+.is-in .anim-pulse { animation: m-pulse 1.8s ease-in-out 1s infinite; }
+.is-in .anim-check { animation: m-check 0.7s var(--ease-back) 700ms both; }
+.is-in .anim-float { animation: m-float 5s ease-in-out var(--fd, 1.2s) infinite; }
+
+/* 404: broj se blago klati; promena cene mesečno/godišnje */
+@keyframes m-wobble { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-4deg); } 75% { transform: rotate(4deg); } }
+.is-in .anim-wobble { animation: m-wobble 2.4s ease-in-out 900ms infinite; }
+.price-swap:not([hidden]) { animation: m-pop 0.4s var(--ease-out); }
+
+/* Beskonačna traka kategorija (sadržaj je dupliran; pomak = pola širine + pola razmaka gap-7) */
+@keyframes m-marquee { to { transform: translateX(calc(-50% - 14px)); } }
+.anim-marquee { animation: m-marquee 38s linear infinite; }
+.anim-marquee:hover { animation-play-state: paused; }
+
+/* Glatko otvaranje FAQ odgovora (gde browser podržava; ostali otvaraju odmah) */
+@media (prefers-reduced-motion: no-preference) {
+  :root { interpolate-size: allow-keywords; }
+  .faq::details-content {
+    block-size: 0; overflow-y: clip;
+    transition: block-size 0.35s var(--ease-out), content-visibility 0.35s allow-discrete;
+  }
+  .faq[open]::details-content { block-size: auto; }
+
+  /* Mekan prelaz između stranica (Chrome, Edge, Safari; ostali prelaze normalno) */
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: 0.25s ease both m-fade-out; }
+  ::view-transition-new(root) { animation: 0.35s var(--ease-out) both m-fade-in; }
+}
+@keyframes m-fade-out { to { opacity: 0; } }
+@keyframes m-fade-in { from { opacity: 0; transform: translateY(12px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
+  [class*="anim-"], .price-swap { animation: none !important; }
+  .btn { transition: none; }
+  .scroll-progress { display: none; }
+}

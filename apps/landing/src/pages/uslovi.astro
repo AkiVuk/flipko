@@ -1,0 +1,49 @@
+---
+import LegalPage from "../components/LegalPage.astro";
+import { site } from "../lib/site";
+const { company: c, contact, legal, pricing } = site;
+---
+<LegalPage title="Uslovi korišćenja">
+  <div class="mb-2 rounded-[18px] border-[1.5px] border-ink bg-white px-6 py-5">
+    <p class="!mb-2 font-semibold !text-ink">Ukratko</p>
+    <ul class="!mb-0">
+      <li>Procene su okvirne i nisu garancija prodajne cene.</li>
+      <li>{site.name} nije oglasnik i ne učestvuje u tvojim kupovinama i prodajama.</li>
+      <li>Pretplatu možeš otkazati u bilo kom trenutku.</li>
+    </ul>
+  </div>
+
+  <h2>1. O usluzi</h2>
+  <p>{site.name} je aplikacija i web servis koji pomoću veštačke inteligencije prepoznaje predmete sa fotografija, daje okvirnu procenu cene i priprema tekst oglasa. Uslugu pruža {c.name}, {c.address}, PIB {c.pib}. Korišćenjem {site.nameGen} prihvataš ove uslove.</p>
+
+  <h2>2. Nalog</h2>
+  <p>Za korišćenje je potrebno da imaš najmanje {legal.minAge} godina. Odgovoran si za tačnost podataka i čuvanje pristupa nalogu. Nalog možeš obrisati u bilo kom trenutku u podešavanjima.</p>
+
+  <h2>3. Procene nisu garancija</h2>
+  <p>Procene cena i prepoznavanje predmeta su informativni i mogu biti netačni. Ne garantujemo da ćeš predmet prodati po proceni, niti da je predmet tačno prepoznat. Ne odgovaramo za odluke o kupovini ili prodaji donete na osnovu procene. Za vredne predmete, antikvitete, nakit i umetnine preporučujemo stručnu procenu.</p>
+
+  <h2>4. Tvoj sadržaj</h2>
+  <p>Fotografije i tekstovi koje postaviš ostaju tvoji. Daješ nam pravo da ih obrađujemo samo u meri potrebnoj za pružanje usluge. Prijavljene prodajne cene smemo da koristimo zbirno i anonimno za poboljšanje procena. Ne smeš postavljati sadržaj koji krši tuđa prava ili zakon.</p>
+
+  <h2>5. Zabranjeno korišćenje</h2>
+  <ul>
+    <li>Procenjivanje ili oglašavanje predmeta čija je prodaja zabranjena zakonom.</li>
+    <li>Automatsko masovno korišćenje, kopiranje podataka ili zaobilaženje ograničenja.</li>
+    <li>Pokušaji ometanja rada servisa.</li>
+  </ul>
+
+  <h2>6. Pretplata i plaćanje</h2>
+  <p>PRO pretplata se naplaćuje unapred, mesečno ili godišnje, i automatski obnavlja dok je ne otkažeš. Otkaz važi od kraja tekućeg plaćenog perioda. Kupovine u aplikaciji podležu i uslovima App Store-a ili Google Play-a. O promeni cene obaveštavamo te najmanje {legal.priceChangeNoticeDays} dana unapred. Povraćaj novca: {pricing.refundPolicy}. Prava potrošača po zakonu tvoje države ostaju nepromenjena.</p>
+
+  <h2>7. Dostupnost usluge</h2>
+  <p>Trudimo se da {site.name} radi bez prekida, ali ne garantujemo neprekidnu dostupnost. Funkcije možemo menjati, dodavati ili ukidati, a o važnim promenama te obaveštavamo unapred.</p>
+
+  <h2>8. Ograničenje odgovornosti</h2>
+  <p>U meri u kojoj zakon dozvoljava, ne odgovaramo za posrednu štetu, izgubljenu dobit ili gubitke nastale iz transakcija između tebe i trećih lica. Naša ukupna odgovornost ograničena je na iznos koji si nam platio u poslednjih 12 meseci.</p>
+
+  <h2>9. Prekid korišćenja</h2>
+  <p>Možemo suspendovati nalog koji krši ove uslove, uz obaveštenje osim kad zakon ili bezbednost to ne dozvoljavaju.</p>
+
+  <h2>10. Merodavno pravo</h2>
+  <p>Na ove uslove primenjuje se pravo {c.country}. Za sporove je nadležan sud u {c.court}, ne dirajući prava potrošača iz tvoje države. Kontakt: {contact.email}.</p>
+</LegalPage>

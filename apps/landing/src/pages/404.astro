@@ -1,0 +1,11 @@
+---
+import Base from "../layouts/Base.astro";
+---
+<Base title="Stranica ne postoji">
+  <section class="dots flex min-h-[60vh] flex-col items-center justify-center gap-5 px-6 py-16 md:py-24 text-center">
+    <p data-reveal="scale" class="font-display text-[120px] leading-none font-bold"><span class="anim-wobble inline-block">404</span></p>
+    <h1 data-reveal="up" style="--d:150ms" class="font-display text-4xl font-bold">Ovaj predmet nismo prepoznali.</h1>
+    <p data-reveal="up" style="--d:250ms" class="lead max-w-[480px]">Stranica koju tražiš ne postoji ili je premeštena.</p>
+    <a data-reveal="up" style="--d:350ms" href="/" class="btn btn-dark btn-noarrow"><span aria-hidden="true">←</span> Nazad na početnu</a>
+  </section>
+</Base>

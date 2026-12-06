@@ -1,0 +1,39 @@
+---
+import Base from "../layouts/Base.astro";
+import { site } from "../lib/site";
+
+const groups = [
+  { title: "Procene i tačnost", items: [
+    ["Koliko su procene tačne?", "Procena je okvirni raspon, ne tačna cena. Za česte i brendirane stvari obično je bliska stvarnoj prodaji. Za retke predmete je manje pouzdana, pa ti uz svaku procenu pokazujemo i nivo sigurnosti."],
+    ["Odakle dolaze cene?", `Iz AI procene i iz prodajnih cena koje korisnici ${site.nameGen} dobrovoljno prijave. Ne preuzimamo podatke sa tuđih oglasnika.`],
+    ["Šta ako AI pogrešno prepozna predmet?", `Ispraviš naziv ili detalje ručno i ${site.name} ponovo izračuna procenu. Pogrešno prepoznavanje ne troši dodatno skeniranje.`],
+  ]},
+  { title: "Korišćenje", items: [
+    ["U kojim državama radi?", "U svim državama bivše Jugoslavije od starta: Srbiji, Hrvatskoj, Bosni i Hercegovini, Crnoj Gori, Sloveniji i Severnoj Makedoniji. Procena je u lokalnoj valuti, a oglas na jeziku tvoje zemlje."],
+    [`Da li ${site.name} objavljuje oglas umesto mene?`, `Ne. ${site.name} pripremi tekst, a ti ga kopiraš i objaviš na oglasniku ili aplikaciji koju koristiš. Nismo povezani ni sa jednim oglasnikom.`],
+    ["Da li mi treba nalog?", "Za čuvanje predmeta i istoriju prodaje da. Prijava ide preko emaila, Google ili Apple naloga."],
+    ["Na kojim uređajima radi?", "Na iPhone-u, Android telefonima i u web pregledaču. Tvoji podaci su isti na svim uređajima."],
+    ["Kada izlazi aplikacija?", `${site.launchDate}. Ljudi sa liste čekanja dobijaju pristup prvi.`],
+  ]},
+  { title: "Privatnost i podaci", items: [
+    ["Šta radite sa mojim fotografijama?", "Koristimo ih samo za analizu i čuvamo dok ih ne obrišeš. Fotografije ne prodajemo i ne objavljujemo. Više u Politici privatnosti."],
+    ["Mogu li da obrišem nalog?", "Da, u podešavanjima. Brišemo nalog, fotografije i predmete. Anonimne zbirne cene ostaju jer nisu povezane sa tobom."],
+  ]},
+];
+---
+<Base title="Česta pitanja" active="pitanja">
+  <div class="dots border-b-[1.5px] border-ink">
+    <section class="mx-auto flex max-w-[880px] flex-col gap-4 px-6 pt-12 md:pt-[72px] pb-10">
+      <h1 data-reveal="up" class="h1-sm">Česta pitanja.</h1>
+      <p data-reveal="up" style="--d:120ms" class="lead">Nema odgovora koji tražiš? Piši nam preko stranice <a href="/o-nama#kontakt">Kontakt</a>.</p>
+    </section>
+  </div>
+  <section class="mx-auto flex max-w-[880px] flex-col gap-10 px-6 pt-14 pb-16 md:pb-24">
+    {groups.map((g) => (
+      <div class="flex flex-col gap-3">
+        <h2 data-reveal="up" class="mb-1 font-display text-[28px] font-bold">{g.title}</h2>
+        {g.items.map(([q, a], i) => <details data-reveal="up" style={`--d:${80 + i * 80}ms`} class="faq"><summary>{q}</summary><p>{a}</p></details>)}
+      </div>
+    ))}
+  </section>
+</Base>

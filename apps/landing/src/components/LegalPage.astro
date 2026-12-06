@@ -1,0 +1,15 @@
+---
+import Base from "../layouts/Base.astro";
+import { site } from "../lib/site";
+interface Props { title: string }
+const { title } = Astro.props;
+---
+<Base title={title}>
+  <section class="mx-auto max-w-[800px] px-6 pt-12 md:pt-[72px] pb-16 md:pb-24">
+    <!-- Ukloni ovu traku kad pravnik pregleda tekst -->
+    <p data-reveal="up" class="mb-6 rounded-[14px] border-[1.5px] border-ink bg-amber px-4 py-3 text-sm font-semibold">NACRT – pre objave proveriti sa pravnikom i dopuniti podatke u [ZAGRADAMA] (apps/landing/src/lib/site.ts).</p>
+    <h1 data-reveal="up" style="--d:100ms" class="h1-sm mb-3">{title}</h1>
+    <p data-reveal="up" style="--d:160ms" class="mb-8 text-[15px] text-muted">Poslednja izmena: {site.legal.lastUpdated}</p>
+    <div data-reveal="up" style="--d:240ms" class="legal"><slot /></div>
+  </section>
+</Base>

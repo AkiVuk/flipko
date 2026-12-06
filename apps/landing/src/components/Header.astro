@@ -1,0 +1,60 @@
+---
+import Logo from "./Logo.astro";
+import { nav, type NavId } from "../lib/site";
+interface Props { active?: NavId }
+const { active = "none" } = Astro.props;
+---
+<!--
+  Na računaru: meni u jednom redu. Na telefonu (< 768 px): logo + „Prijavi se“ + hamburger; meni se otvara ispod.
+  Bez JS-a meni je uvek vidljiv (prelomljen), jer se sakriva samo pod klasom .js (vidi global.css).
+-->
+<header data-header class="site-header border-b border-line">
+  <div class="container-x flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-[18px] max-md:py-2.5">
+    <Logo />
+    <div class="mobile-bar items-center gap-2">
+      <a href="/#lista" class="btn btn-dark btn-flat btn-noarrow !min-h-11 !px-4 !py-2.5 text-[15px]">Prijavi se</a>
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="glavni-meni" data-menu-toggle>
+        <span class="sr-only-x">Meni</span>
+        <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+    </div>
+    <nav id="glavni-meni" aria-label="Glavni meni" data-menu class="main-nav flex flex-wrap items-center gap-1.5 text-[15px] font-medium">
+      {nav.map((l) => (
+        <a
+          href={l.href}
+          aria-current={l.id === active ? "page" : undefined}
+          class:list={[
+            "rounded-full border-[1.5px] px-3.5 py-2.5 no-underline",
+            l.id === active ? "border-ink bg-white font-semibold" : "border-transparent transition-colors hover:border-ink",
+          ]}
+        >{l.label}</a>
+      ))}
+      <a href="/#lista" class="btn btn-dark btn-flat ml-2 !px-[18px] !py-3 text-[15px]">Prijavi se na listu</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
+  const menu = document.querySelector<HTMLElement>("[data-menu]");
+  const header = document.querySelector<HTMLElement>("[data-header]");
+  if (toggle && menu && header) {
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute("aria-expanded", String(open));
+      menu.classList.toggle("is-open", open);
+      header.classList.toggle("menu-open", open);
+    };
+    toggle.addEventListener("click", () => setOpen(toggle.getAttribute("aria-expanded") !== "true"));
+    // Zatvori posle izbora stavke, na Escape i kad prozor postane širok
+    menu.addEventListener("click", (e) => {
+      if (e.target instanceof Element && e.target.closest("a")) setOpen(false);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    window.matchMedia("(min-width: 768px)").addEventListener("change", (mq) => mq.matches && setOpen(false));
+  }
+</script>

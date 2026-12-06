@@ -1,0 +1,4 @@
+# Isti krajevi redova (LF) za sve, bez obzira na OS (vidi .editorconfig)
+* text=auto eol=lf
+*.png binary
+*.ps1 text eol=crlf

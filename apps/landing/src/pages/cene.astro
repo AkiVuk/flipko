@@ -1,0 +1,83 @@
+---
+import Base from "../layouts/Base.astro";
+import { site } from "../lib/site";
+const p = site.pricing;
+const payment = [
+  ["Preko prodavnice", `U aplikaciji plaćaš preko App Store-a ili Google Play-a. Na webu karticom preko ${p.paymentProvider}.`],
+  ["Bez obaveze", "Pretplata se obnavlja automatski, a otkazuješ je kad hoćeš. Važi do kraja plaćenog perioda."],
+  ["Domaća valuta", "Cenu vidiš u svojoj valuti pre plaćanja. PDV je uključen gde se obračunava."],
+  ["Povraćaj novca", `${p.refundPolicy}. Detalji su u Uslovima korišćenja.`],
+];
+const faq = [
+  ["Šta se desi kad potrošim besplatna skeniranja?", "Sačekaš početak sledećeg meseca ili pređeš na PRO. Sačuvani predmeti i oglasi ostaju ti dostupni."],
+  ["Mogu li da otkažem u bilo kom trenutku?", "Da. Otkazuješ u podešavanjima App Store-a, Google Play-a ili na svom nalogu na webu. PRO ostaje aktivan do kraja plaćenog perioda."],
+  ["Da li je cena ista u svim državama?", "Cena se prikazuje u lokalnoj valuti i može malo da se razlikuje zbog kursa i poreza. Tačan iznos vidiš pre plaćanja."],
+  [`Da li ${site.name} uzima proviziju od prodaje?`, "Ne. Plaćaš samo pretplatu. Sve što zaradiš od prodaje ostaje tebi."],
+];
+---
+<Base title="Cene" active="cene" description={`Besplatan plan i PRO za preprodavce. Bez provizije, otkaz u bilo kom trenutku.`}>
+  <div class="dots border-b-[1.5px] border-ink">
+    <section class="container-x flex flex-col items-center gap-[18px] pt-12 md:pt-[72px] pb-10 text-center">
+      <h1 data-reveal="up" class="h1-sm">Plaćaš samo ako ti se isplati.</h1>
+      <p data-reveal="up" style="--d:120ms" class="lead max-w-[620px]">Počni besplatno. Pređi na PRO kad {site.name} počne da ti donosi zaradu. Bez ugovora, otkaz jednim klikom.</p>
+      <div data-reveal="up" style="--d:240ms" role="group" aria-label="Period naplate" class="mt-2 flex gap-1 rounded-full border-2 border-ink bg-white p-1 shadow-[4px_4px_0_var(--color-ink)]" data-billing>
+        <button type="button" aria-pressed="true" data-period="m" class="min-h-11 cursor-pointer rounded-full px-[18px] py-2.5 text-[15px] font-semibold transition-colors aria-pressed:bg-ink aria-pressed:text-white aria-[pressed=false]:hover:bg-lime">Mesečno</button>
+        <button type="button" aria-pressed="false" data-period="y" class="min-h-11 cursor-pointer rounded-full px-[18px] py-2.5 text-[15px] font-semibold transition-colors aria-pressed:bg-ink aria-pressed:text-white aria-[pressed=false]:hover:bg-lime">Godišnje · {p.yearlySaving}</button>
+      </div>
+    </section>
+  </div>
+
+  <section class="mx-auto grid max-w-[1000px] grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-6 px-6 pt-16 pb-14 md:pb-20">
+    <div data-reveal="left" class="card flex flex-col gap-[18px] p-6 sm:p-9">
+      <div class="flex flex-col gap-1.5"><h2 class="text-2xl font-semibold">Besplatno</h2><p class="text-[15px] text-muted">Da probaš i vidiš da li ti odgovara.</p></div>
+      <div class="font-display text-[52px] font-bold">0 €</div>
+      <ul class="list-disc pl-5 leading-loose text-body">
+        <li>{p.freeScansPerMonth} skeniranja mesečno</li><li>Prepoznavanje predmeta</li><li>Okvirna procena cene</li><li>Osnovni tekst oglasa</li><li>Čuvanje do {p.freeSavedItems} predmeta</li>
+      </ul>
+      <a href="/#lista" class="btn btn-outline btn-flat mt-auto">Počni besplatno</a>
+    </div>
+    <div data-reveal="right" style="--d:150ms" class="flex flex-col gap-[18px] rounded-[28px] bg-ink p-6 sm:p-9 text-white shadow-[12px_12px_0_var(--color-lime)]">
+      <div class="flex flex-col gap-1.5">
+        <div class="flex items-center gap-2.5"><h2 class="text-2xl font-semibold">PRO</h2><span class="rounded-full bg-lime px-2.5 py-1 text-[13px] font-semibold text-ink">Za preprodavce</span></div>
+        <p class="text-[15px] text-soft">Za one koji kupuju i prodaju redovno.</p>
+      </div>
+      <div class="font-display text-[52px] font-bold">
+        <span data-price-m class="price-swap">{p.proMonthly} <span class="text-lg font-medium">/ mesečno</span></span>
+        <span data-price-y hidden class="price-swap">{p.proYearly} <span class="text-lg font-medium">/ godišnje</span></span>
+      </div>
+      <ul class="list-disc pl-5 leading-loose text-[#e4e4e4]">
+        <li>Neograničeno skeniranje</li><li>Procena sa nivoom sigurnosti</li><li>Kalkulator zarade pre kupovine</li><li>Napredni oglasi za više platformi</li><li>Istorija prodaje i pregled zarade</li><li>Neograničeno čuvanje predmeta</li>
+      </ul>
+      <a href="/#lista" class="btn btn-lime btn-flat mt-auto">Prijavi se za rani pristup</a>
+    </div>
+  </section>
+
+  <section class="border-y-[1.5px] border-ink bg-white px-6 py-14 md:py-20">
+    <div class="mx-auto flex max-w-[1200px] flex-col gap-8">
+      <h2 data-reveal="up" class="font-display text-[clamp(30px,3.6vw,44px)] font-bold tracking-[-0.03em]">Kako funkcioniše plaćanje.</h2>
+      <div class="grid grid-cols-[repeat(auto-fit,minmax(min(240px,100%),1fr))] gap-4">
+        {payment.map(([t, d], i) => (
+          <div data-reveal="up" style={`--d:${i * 110}ms`} class="lift flex flex-col gap-2 rounded-[20px] border-[1.5px] border-ink p-6"><h3 class="text-lg font-semibold">{t}</h3><p class="text-[15px] leading-relaxed text-body">{d}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto flex max-w-[880px] flex-col gap-4 px-6 pt-14 md:pt-20 pb-16 md:pb-24">
+    <h2 data-reveal="up" class="mb-3 font-display text-[clamp(30px,3.6vw,44px)] font-bold tracking-[-0.03em]">Pitanja o ceni.</h2>
+    {faq.map(([q, a], i) => <details data-reveal="up" style={`--d:${80 + i * 80}ms`} class="faq"><summary>{q}</summary><p>{a}</p></details>)}
+  </section>
+</Base>
+
+<script>
+  const group = document.querySelector("[data-billing]");
+  const m = document.querySelector<HTMLElement>("[data-price-m]");
+  const y = document.querySelector<HTMLElement>("[data-price-y]");
+  group?.querySelectorAll<HTMLButtonElement>("button").forEach((b) =>
+    b.addEventListener("click", () => {
+      const yearly = b.dataset.period === "y";
+      group.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      if (m && y) { m.hidden = yearly; y.hidden = !yearly; }
+    }),
+  );
+</script>

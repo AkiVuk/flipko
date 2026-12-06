@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.astro/
+.vercel/
+.output/
+.env
+.env.local
+.env.*.local
+*.log
+.DS_Store
+# Supabase lokalno
+supabase/.branches
+supabase/.temp
+# Expo (kasnije)
+apps/mobile/.expo/
+apps/mobile/ios/
+apps/mobile/android/

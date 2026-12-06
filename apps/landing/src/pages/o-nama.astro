@@ -1,0 +1,82 @@
+---
+import Base from "../layouts/Base.astro";
+import { site } from "../lib/site";
+import { CONTACT_TOPICS } from "@flipko/shared";
+const c = site.company;
+---
+<Base title="O nama i kontakt" active="onama">
+  <div class="dots border-b-[1.5px] border-ink">
+    <section class="container-x flex flex-wrap gap-14 pt-12 md:pt-[72px] pb-14 md:pb-20">
+      <div class="flex min-w-0 flex-[1_1_420px] flex-col gap-5">
+        <span data-reveal="up" class="pill !bg-lime">O nama</span>
+        <h1 data-reveal="up" style="--d:100ms" class="h1-sm">Pravimo alat koji nam je falio.</h1>
+        <!-- TODO: tvoja priča -->
+        <p data-reveal="up" style="--d:200ms" class="text-lg leading-[1.6] text-body">[TVOJA PRIČA: ko si, odakle si i zašto praviš {site.name}. Na primer: „Ja sam [IME], programer iz [GRAD]. Posle godina kupovanja po buvljacima shvatio sam da ne postoji jednostavan način da saznaš koliko nešto vredi kod nas…“]</p>
+        <p data-reveal="up" style="--d:280ms" class="text-lg leading-[1.6] text-body">{site.name} je mali, nezavisan projekat. Gradimo ga zajedno sa prvim korisnicima, zato nam je svaka poruka važna.</p>
+        <div class="mt-2 grid grid-cols-[repeat(auto-fit,minmax(min(180px,100%),1fr))] gap-3">
+          <div data-reveal="up" style="--d:380ms" class="lift rounded-[18px] border-[1.5px] border-ink bg-white p-[18px]"><div class="font-semibold">Iskreno</div><div class="mt-1 text-sm text-muted">Kažemo i šta ne znamo.</div></div>
+          <div data-reveal="up" style="--d:470ms" class="lift rounded-[18px] border-[1.5px] border-ink bg-white p-[18px]"><div class="font-semibold">Lokalno</div><div class="mt-1 text-sm text-muted">Za naše tržište i naš jezik.</div></div>
+          <div data-reveal="up" style="--d:560ms" class="lift rounded-[18px] border-[1.5px] border-ink bg-white p-[18px]"><div class="font-semibold">Fer</div><div class="mt-1 text-sm text-muted">Bez provizije i skrivenih troškova.</div></div>
+        </div>
+      </div>
+
+      <div data-reveal="right" style="--d:250ms" id="kontakt" data-anchor-form data-anchor-flash class="flex min-w-0 flex-[1_1_420px] scroll-mt-6 flex-col gap-[18px] rounded-[28px] border-2 border-ink bg-white p-6 sm:p-9 shadow-[12px_12px_0_var(--color-lime)]" data-contact>
+        <h2 class="font-display text-[32px] font-bold">Piši nam</h2>
+        <p class="text-body">Odgovaramo u roku od {site.contact.replyDays} radna dana. Ili direktno na <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>.</p>
+        <form method="post" action="/api/contact" class="flex flex-col gap-3.5">
+          <div class="field"><label for="ime">Ime</label><input id="ime" name="name" type="text" required autocomplete="name" class="input" /></div>
+          <div class="field"><label for="mail">Email</label><input id="mail" name="email" type="email" required autocomplete="email" class="input" /></div>
+          <div class="field"><label for="tema">Tema</label>
+            <select id="tema" name="topic" class="input">{CONTACT_TOPICS.map((t) => <option>{t}</option>)}</select>
+          </div>
+          <div class="field"><label for="poruka">Poruka</label><textarea id="poruka" name="message" rows="5" required class="input resize-y"></textarea></div>
+          <div class="sr-only-x" aria-hidden="true"><label>Ne popunjavaj <input name="website" tabindex="-1" autocomplete="off" /></label></div>
+          <button type="submit" class="btn btn-dark btn-flat cursor-pointer text-[17px]">Pošalji poruku</button>
+        </form>
+        <p role="status" class="hidden" data-msg></p>
+      </div>
+    </section>
+  </div>
+
+  <section class="container-x py-14 md:py-[88px]">
+    <dl data-reveal="up" class="flex flex-wrap justify-between gap-6 rounded-[28px] bg-ink p-6 sm:p-9 text-white">
+      <div class="flex flex-col gap-1.5"><dt class="text-[13px] font-semibold text-[#a8a8a8]">FIRMA</dt><dd>{c.name}</dd></div>
+      <div class="flex flex-col gap-1.5"><dt class="text-[13px] font-semibold text-[#a8a8a8]">ADRESA</dt><dd>{c.address}</dd></div>
+      <div class="flex flex-col gap-1.5"><dt class="text-[13px] font-semibold text-[#a8a8a8]">MATIČNI BROJ / PIB</dt><dd>{c.mb} / {c.pib}</dd></div>
+      <div class="flex flex-col gap-1.5"><dt class="text-[13px] font-semibold text-[#a8a8a8]">EMAIL</dt><dd>{site.contact.email}</dd></div>
+    </dl>
+  </section>
+</Base>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-contact]");
+  const form = root?.querySelector("form");
+  const msg = root?.querySelector<HTMLElement>("[data-msg]");
+  const ok = "Hvala! Poruka je stigla, javljamo se uskoro.";
+  const okClass = "rounded-2xl border-[1.5px] border-ink bg-lime px-[22px] py-[18px] text-lg font-semibold";
+
+  form?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const btn = form.querySelector("button")!;
+    btn.disabled = true;
+    try {
+      const res = await fetch(form.action, {
+        method: "POST",
+        headers: { "content-type": "application/json", accept: "application/json" },
+        body: JSON.stringify(Object.fromEntries(new FormData(form).entries())),
+      });
+      const out = await res.json();
+      if (!msg) return;
+      if (out.ok) { form.hidden = true; msg.textContent = ok; msg.className = okClass; }
+      else { msg.textContent = out.error ?? "Poruka nije poslata."; msg.className = "font-semibold text-bad"; }
+    } catch {
+      if (msg) { msg.textContent = "Nema veze sa serverom. Probaj ponovo."; msg.className = "font-semibold text-bad"; }
+    } finally { btn.disabled = false; }
+  });
+
+  const q = new URLSearchParams(location.search).get("kontakt");
+  if (q && msg && form) {
+    if (q === "ok") { form.hidden = true; msg.textContent = ok; msg.className = okClass; }
+    else { msg.textContent = "Poruka nije poslata. Probaj ponovo."; msg.className = "font-semibold text-bad"; }
+  }
+</script>

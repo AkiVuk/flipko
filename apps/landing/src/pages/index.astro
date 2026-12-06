@@ -1,0 +1,235 @@
+---
+import Base from "../layouts/Base.astro";
+import Phone from "../components/Phone.astro";
+import WaitlistForm from "../components/WaitlistForm.astro";
+import { site } from "../lib/site";
+
+const categories = ["Odeća", "Patike", "Elektronika", "Ploče", "Alat", "Bicikli", "Igračke", "Knjige", "Vintage", "Torbe"];
+
+const steps = [
+  { n: 1, screen: "kamera", bg: "bg-sand", title: "Slikaj predmet", text: "Na buvljaku, u radnji ili kod kuće. Jedna fotka je dovoljna, etiketa pomaže." },
+  { n: 2, screen: "procena", bg: "bg-ink", title: "Vidi koliko vredi", text: "Okvirni raspon cene za tvoje tržište, uz nivo sigurnosti i računicu zarade." },
+  { n: 3, screen: "oglas", bg: "bg-lime", title: "Objavi oglas", text: "Naslov i opis na našem jeziku. Kopiraš, objaviš gde želiš – gotovo." },
+] as const;
+
+const audiences = [
+  { title: "Preprodavci", text: "Na buvljaku za par sekundi proveriš da li se kupovina isplati – pre nego što platiš.", icon: '<path d="M3 17l6-6 4 4 8-8"></path><path d="M14 7h7v7"></path>' },
+  { title: "Čišćenje ormara", text: "Ne znaš koliko da tražiš? Flipko ti kaže realnu cenu i napiše oglas umesto tebe.", icon: '<path d="M4 7h16l-1.5 12a2 2 0 0 1-2 1.8h-9a2 2 0 0 1-2-1.8z"></path><path d="M9 7V5a3 3 0 0 1 6 0v2"></path>' },
+  { title: "Kolekcionari", text: "Ploče, igračke, stari aparati – sačuvaj kolekciju i prati koliko vredi.", icon: '<circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="3"></circle>' },
+];
+
+const honest = [
+  ["Procena nije garancija", "Dajemo okvirni raspon. Krajnja cena zavisi od stanja, sezone i kupca."],
+  ["AI ponekad pogreši", "Retke, ručno rađene ili oštećene stvari teže je prepoznati. Uvek proveri rezultat."],
+  ["Ne prodajemo umesto tebe", "Flipko nije oglasnik. Oglas sam objavljuješ gde želiš."],
+  ["Otkaz u bilo kom trenutku", "Bez ugovora i skrivenih troškova."],
+];
+---
+<Base active="pocetna">
+  <!-- HERO -->
+  <section class="dots border-b-[1.5px] border-ink">
+    <div class="container-x flex flex-wrap items-center gap-10 md:gap-12 pt-16 pb-14 md:pb-[88px]">
+      <div class="flex min-w-0 flex-[999_1_500px] flex-col gap-6">
+        <span data-reveal="up" class="pill"><span class="size-[9px] rounded-full bg-[#2e9e44] shadow-[0_0_0_4px_#d4f0da]"></span>Lista za rani pristup je otvorena</span>
+        <h1 data-reveal="up" style="--d:100ms" class="h1">Slikaj.<br />Saznaj koliko vredi.<br /><span data-reveal="scale" style="--d:650ms" class="mt-2 inline-block -rotate-[1.5deg] rounded-[14px] border-2 border-ink bg-lime px-3">Prodaj.</span></h1>
+        <p data-reveal="up" style="--d:220ms" class="lead max-w-[540px]">{site.name} prepozna predmet sa fotografije, proceni koliko se prodaje <strong class="text-ink">kod nas</strong> – u dinarima, evrima ili markama – i napiše ti oglas spreman za objavu.</p>
+        <div data-reveal="up" style="--d:340ms"><WaitlistForm id="email-hero" source="hero" button="Želim rani pristup" /></div>
+        <div data-reveal="up" style="--d:440ms" class="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-body">
+          <span>✓ Besplatno za početak</span><span>✓ Bez kartice</span><span>✓ Otkaz kad hoćeš</span>
+        </div>
+      </div>
+
+      <div class="relative h-[640px] min-w-0 flex-[1_1_420px] max-lg:mx-auto max-lg:w-full max-lg:max-w-[480px] max-sm:h-[520px]">
+        <div class="absolute top-[50px] left-0 -rotate-7 drop-shadow-[0_20px_30px_rgba(0,0,0,0.18)] max-sm:hidden"><div data-reveal="phone" style="--d:250ms; --r:-6deg"><Phone screen="kamera" class="anim-float" /></div></div>
+        <div class="absolute top-0 left-[150px] rotate-4 drop-shadow-[14px_14px_0_#121212] max-sm:left-1/2 max-sm:-translate-x-1/2 max-sm:rotate-0"><div data-reveal="phone" style="--d:450ms; --r:6deg"><Phone screen="procena" class="anim-float [--fd:2.6s]" /></div></div>
+        <span data-reveal="scale" style="--d:1100ms" class="absolute bottom-[70px] -left-2.5 flex -rotate-3 items-center gap-2 rounded-[14px] border-2 border-ink bg-white px-3.5 py-2.5 text-sm font-semibold max-sm:left-0">
+          <span class="flex size-6 items-center justify-center rounded-full bg-lime"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"></path></svg></span>
+          Etiketa prepoznata
+        </span>
+        <span data-reveal="scale" style="--d:1300ms" class="absolute top-[360px] -right-6 rotate-3 rounded-[14px] border-2 border-ink bg-ink px-4 py-3 text-sm font-semibold text-white max-sm:hidden">Okvirna zarada<br /><span class="font-display text-[22px] text-lime">+1.700 RSD</span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRAKA KATEGORIJA -->
+  <div class="overflow-hidden pt-7 pb-3"><div aria-hidden="true" class="-mx-5 -rotate-[1.2deg] bg-ink py-[18px] text-white">
+    <div class="overflow-hidden">
+      <div class="anim-marquee flex w-max gap-7 whitespace-nowrap font-display text-[26px] font-bold">
+        {[0, 1].map(() => categories.map((c) => (<><span>{c}</span><span class="text-lime">✦</span></>)))}
+      </div>
+    </div>
+  </div></div>
+
+  <!-- KAKO RADI -->
+  <section id="kako" class="container-x flex flex-col gap-10 md:gap-12 pt-16 md:pt-[104px] pb-16 md:pb-24">
+    <div class="flex flex-wrap items-end justify-between gap-5">
+      <div data-reveal="up" class="flex max-w-[640px] flex-col gap-2.5">
+        <span class="eyebrow">KAKO RADI</span>
+        <h2 class="h2">Od fotke do oglasa za minut.</h2>
+      </div>
+      <a data-reveal="right" style="--d:150ms" href="/kako-radi" class="link-arrow">Detaljno objašnjenje</a>
+    </div>
+    <div class="grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-6">
+      {steps.map((s, i) => (
+        <div data-reveal="up" style={`--d:${i * 150}ms`} class="card lift flex flex-col gap-3.5 px-6 pt-6 pb-8">
+          <div class:list={["flex h-[360px] justify-center overflow-hidden rounded-[20px] pt-6", s.bg]}><Phone screen={s.screen} /></div>
+          <div class="mt-1.5 flex items-center gap-3">
+            <span class="flex size-[34px] items-center justify-center rounded-full border-[1.5px] border-ink bg-lime font-display text-[15px] font-bold">{s.n}</span>
+            <h3 class="text-[22px] font-semibold">{s.title}</h3>
+          </div>
+          <p class="leading-relaxed text-body">{s.text}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- ZA KOGA -->
+  <section class="bg-ink px-6 py-16 md:py-24 text-white">
+    <div class="mx-auto flex max-w-[1200px] flex-col gap-11">
+      <div data-reveal="up" class="flex max-w-[640px] flex-col gap-2.5">
+        <span class="eyebrow !text-lime">ZA KOGA JE</span>
+        <h2 class="h2">Za svakog ko prodaje polovno.</h2>
+      </div>
+      <div class="grid grid-cols-[repeat(auto-fit,minmax(min(280px,100%),1fr))] gap-5">
+        {audiences.map((a, i) => (
+          <div data-reveal="up" style={`--d:${i * 130}ms`} class="flex flex-col gap-3.5 rounded-3xl border-[1.5px] border-[#3a3a3a] p-6 sm:p-[30px] transition duration-300 hover:-translate-y-1 hover:border-lime">
+            <svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C6F432" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={a.icon} />
+            <h3 class="text-[22px] font-semibold">{a.title}</h3>
+            <p class="leading-relaxed text-soft">{a.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ZAŠTO (BENTO) -->
+  <section id="zasto" class="container-x flex flex-col gap-11 pt-16 md:pt-[104px] pb-10">
+    <div data-reveal="up" class="flex max-w-[700px] flex-col gap-2.5">
+      <span class="eyebrow">ZAŠTO {site.name.toUpperCase()}</span>
+      <h2 class="h2">Napravljen za naše tržište.</h2>
+      <p class="text-lg leading-relaxed text-body">Strane aplikacije računaju po američkim cenama. {site.name} gleda šta se prodaje ovde.</p>
+    </div>
+    <div class="flex flex-wrap gap-5">
+      <div data-reveal="left" class="lift flex min-w-0 flex-[2_1_620px] flex-wrap items-end justify-between gap-6 rounded-[28px] border-2 border-ink bg-lime p-6 sm:p-9">
+        <div class="flex max-w-[380px] flex-col gap-2.5">
+          <h3 class="font-display text-[32px] font-bold tracking-[-0.02em]">Domaće cene i valute</h3>
+          <p class="text-[17px] leading-relaxed">Procena prema državi u kojoj prodaješ, u valuti koju koristiš.</p>
+        </div>
+        <div class="flex flex-wrap gap-2.5 font-display text-[28px] font-bold">
+          <span data-reveal="scale" style="--d:300ms" class="rounded-2xl border-2 border-ink bg-white px-[18px] py-2.5">RSD</span>
+          <span data-reveal="scale" style="--d:400ms" class="rounded-2xl border-2 border-ink bg-ink px-[18px] py-2.5 text-white">EUR</span>
+          <span data-reveal="scale" style="--d:500ms" class="rounded-2xl border-2 border-ink bg-white px-[18px] py-2.5">KM</span>
+          <span data-reveal="scale" style="--d:600ms" class="rounded-2xl border-2 border-ink bg-white px-[18px] py-2.5">MKD</span>
+        </div>
+      </div>
+      <div data-reveal="up" style="--d:120ms" class="card lift flex flex-[1_1_300px] flex-col gap-3.5 p-6 sm:p-[30px]">
+        <h3 class="text-[22px] font-semibold">Isplati li se?</h3>
+        <p class="text-[15px] leading-relaxed text-body">Upiši za koliko kupuješ i odmah vidiš okvirnu zaradu.</p>
+        <div class="mt-auto flex flex-col gap-1.5 rounded-2xl bg-paper p-3.5 text-sm">
+          <div class="flex justify-between"><span class="text-muted">Kupuješ</span><span>800 RSD</span></div>
+          <div class="flex justify-between"><span class="text-muted">Prodaješ</span><span>2.500–3.800</span></div>
+          <div class="flex justify-between border-t border-line pt-1.5"><span class="font-semibold">Zarada</span><span class="font-bold text-profit">+1.700–3.000</span></div>
+        </div>
+      </div>
+      <div data-reveal="up" style="--d:0ms" class="card lift flex flex-[1_1_300px] flex-col gap-3.5 p-6 sm:p-[30px]">
+        <h3 class="text-[22px] font-semibold">Oglas na našem jeziku</h3>
+        <p class="text-[15px] leading-relaxed text-body">Srpski, hrvatski, bosanski, crnogorski, slovenački ili makedonski – za domaće oglasnike i second-hand aplikacije.</p>
+        <div class="mt-auto rounded-2xl bg-paper p-3.5 text-sm leading-normal"><strong>Vintage teksas jakna, vel. M</strong><br /><span class="text-muted">Dobro očuvana, bez oštećenja. Moguće slanje…</span></div>
+      </div>
+      <div data-reveal="up" style="--d:120ms" class="card lift flex flex-[1_1_300px] flex-col gap-3.5 p-6 sm:p-[30px]">
+        <h3 class="text-[22px] font-semibold">Tvoja kolekcija</h3>
+        <p class="text-[15px] leading-relaxed text-body">Čuvaj predmete i prati šta si prodao i za koliko.</p>
+        <div class="mt-auto flex flex-col gap-1.5 text-sm">
+          <div class="flex justify-between rounded-xl bg-paper px-3 py-2.5"><span>Teksas jakna</span><span class="font-semibold text-profit">Prodato</span></div>
+          <div class="flex justify-between rounded-xl bg-paper px-3 py-2.5"><span>Gramofon</span><span class="font-semibold text-warn">Na prodaji</span></div>
+        </div>
+      </div>
+      <div data-reveal="up" style="--d:240ms" class="card lift flex flex-[1_1_300px] flex-col gap-3.5 p-6 sm:p-[30px]">
+        <h3 class="text-[22px] font-semibold">Bez provizije</h3>
+        <p class="text-[15px] leading-relaxed text-body">Ne uzimamo procenat od prodaje. Sve što zaradiš ostaje tebi.</p>
+        <div class="mt-auto font-display text-[56px] leading-none font-bold">0%</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRE / POSLE -->
+  <section class="container-x pt-16 pb-10">
+    <div data-reveal="up" class="grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] overflow-hidden rounded-[28px] border-2 border-ink">
+      <div data-reveal="left" class="flex flex-col gap-[18px] bg-white p-7 sm:p-10">
+        <span class="eyebrow !text-bad">BEZ {site.nameGen.toUpperCase()}</span>
+        <ul class="flex flex-col gap-3.5 text-[17px] text-body">
+          <li data-reveal="up" style="--d:300ms">✕ Pretražuješ oglase da nađeš sličan predmet</li>
+          <li data-reveal="up" style="--d:390ms">✕ Pogađaš cenu i nadaš se da nije premala</li>
+          <li data-reveal="up" style="--d:480ms">✕ Smišljaš naslov i opis za svaki oglas</li>
+          <li data-reveal="up" style="--d:570ms">✕ Ne znaš koliko si zapravo zaradio</li>
+        </ul>
+      </div>
+      <div data-reveal="right" style="--d:150ms" class="flex flex-col gap-[18px] bg-ink p-7 sm:p-10 text-white">
+        <span class="eyebrow !text-lime">SA {site.nameIns.toUpperCase()}</span>
+        <ul class="flex flex-col gap-3.5 text-[17px] text-[#e4e4e4]">
+          <li data-reveal="up" style="--d:450ms"><span class="text-lime">✓</span> Jedna fotka i znaš šta imaš</li>
+          <li data-reveal="up" style="--d:540ms"><span class="text-lime">✓</span> Okvirna cena za tvoje tržište</li>
+          <li data-reveal="up" style="--d:630ms"><span class="text-lime">✓</span> Oglas spreman za kopiranje</li>
+          <li data-reveal="up" style="--d:720ms"><span class="text-lime">✓</span> Pregled zarade na jednom mestu</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ISKRENO -->
+  <section class="container-x flex flex-wrap gap-10 pt-16 pb-10">
+    <div data-reveal="up" class="flex flex-[1_1_340px] flex-col gap-3.5">
+      <span class="eyebrow">BEZ SITNIH SLOVA</span>
+      <h2 class="font-display text-[clamp(32px,3.8vw,48px)] leading-[1.04] font-bold tracking-[-0.03em]">Iskreno, pre nego što se prijaviš.</h2>
+      <p class="text-[17px] leading-relaxed text-body">Želimo da tačno znaš šta dobijaš. Sve detalje imaš na stranicama <a href="/kako-radi">Kako radi</a> i <a href="/pitanja">Česta pitanja</a>.</p>
+    </div>
+    <div class="grid flex-[2_1_560px] grid-cols-[repeat(auto-fit,minmax(min(240px,100%),1fr))] gap-3.5">
+      {honest.map(([t, d], i) => (
+        <div data-reveal="up" style={`--d:${i * 100}ms`} class="card-sm lift flex flex-col gap-1.5 !p-[22px]">
+          <h3 class="text-lg font-semibold">{t}</h3>
+          <p class="text-[15px] leading-normal text-body">{d}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- CENE -->
+  <section id="cene" class="mx-auto flex max-w-[1000px] flex-col gap-9 px-6 pt-14 md:pt-[88px] pb-10">
+    <div data-reveal="up" class="flex flex-col items-center gap-2.5 text-center">
+      <span class="eyebrow">CENE</span>
+      <h2 class="h2">Plaćaš samo ako ti se isplati.</h2>
+    </div>
+    <div class="grid grid-cols-[repeat(auto-fit,minmax(min(280px,100%),1fr))] gap-5">
+      <div data-reveal="left" class="card flex flex-col gap-3.5 p-8">
+        <h3 class="text-[22px] font-semibold">Besplatno</h3>
+        <div class="font-display text-5xl font-bold">0 €</div>
+        <ul class="list-disc pl-5 leading-[1.9] text-body"><li>{site.pricing.freeScansPerMonth} skeniranja mesečno</li><li>Okvirna procena cene</li><li>Osnovni tekst oglasa</li></ul>
+      </div>
+      <div data-reveal="right" style="--d:150ms" class="flex flex-col gap-3.5 rounded-[28px] bg-ink p-8 text-white shadow-[12px_12px_0_var(--color-lime)]">
+        <h3 class="text-[22px] font-semibold">PRO za preprodavce</h3>
+        <div class="font-display text-5xl font-bold">{site.pricing.proMonthly} <span class="text-lg font-medium">/ mesečno</span></div>
+        <ul class="list-disc pl-5 leading-[1.9] text-soft"><li>Neograničeno skeniranje</li><li>Kalkulator zarade</li><li>Napredni oglasi i istorija prodaje</li></ul>
+      </div>
+    </div>
+    <a data-reveal="up" style="--d:250ms" href="/cene" class="link-arrow self-center">Uporedi planove i uslove plaćanja</a>
+  </section>
+
+  <!-- FAQ -->
+  <section class="mx-auto flex max-w-[880px] flex-col gap-3.5 px-6 pt-12 md:pt-[72px] pb-6">
+    <h2 data-reveal="up" class="mb-2.5 font-display text-[clamp(32px,3.8vw,46px)] font-bold tracking-[-0.03em]">Kratki odgovori.</h2>
+    <details data-reveal="up" style="--d:80ms" class="faq"><summary>Koliko su procene tačne?</summary><p>Okvirne su. Uz svaku procenu vidiš nivo sigurnosti, a tačnost raste kako korisnici prijavljuju prodaje.</p></details>
+    <details data-reveal="up" style="--d:160ms" class="faq"><summary>U kojim državama radi?</summary><p>U svim državama bivše Jugoslavije od starta: Srbija, Hrvatska, BiH, Crna Gora, Slovenija i Severna Makedonija.</p></details>
+    <details data-reveal="up" style="--d:240ms" class="faq"><summary>Kada izlazi aplikacija?</summary><p>{site.launchDate}. Ljudi sa liste dobijaju pristup prvi.</p></details>
+    <a data-reveal="up" style="--d:320ms" href="/pitanja" class="link-arrow mt-1.5 self-start">Sva pitanja</a>
+  </section>
+
+  <!-- LISTA ČEKANJA -->
+  <section id="lista" data-anchor-form class="container-x pt-14 md:pt-[88px] pb-16 md:pb-[104px]">
+    <div data-reveal="scale" data-anchor-box class="flex flex-col items-center gap-[22px] rounded-[36px] border-2 border-ink bg-lime p-[clamp(36px,6vw,80px)] text-center shadow-[12px_12px_0_var(--color-ink)]">
+      <h2 data-reveal="up" style="--d:200ms" class="max-w-[820px] font-display text-[clamp(36px,5vw,68px)] leading-none font-bold tracking-[-0.035em]">Budi među prvima kad {site.name} krene.</h2>
+      <p data-reveal="up" style="--d:320ms" class="max-w-[560px] text-[19px] leading-normal">Rani pristup i besplatan PRO period na startu za sve sa liste.</p>
+      <div data-reveal="up" style="--d:440ms" class="flex w-full justify-center"><WaitlistForm id="email-cta" source="footer-cta" /></div>
+      <p class="text-[13px]">Bez spama. Odjava jednim klikom.</p>
+    </div>
+  </section>
+</Base>

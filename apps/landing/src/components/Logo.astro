@@ -1,0 +1,11 @@
+---
+import { site } from "../lib/site";
+interface Props { dark?: boolean }
+const { dark = false } = Astro.props;
+---
+<a href="/" class:list={["group flex min-h-11 items-center gap-2.5 font-display text-2xl font-bold no-underline", dark ? "text-white hover:text-white" : "text-ink"]}>
+  <span class="flex size-9 items-center justify-center rounded-[10px] border-2 border-ink bg-lime transition-transform duration-200 group-hover:-rotate-8">
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"></path><circle cx="7.5" cy="7.5" r="1.5"></circle></svg>
+  </span>
+  {site.name}
+</a>

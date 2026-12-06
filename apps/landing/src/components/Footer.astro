@@ -1,0 +1,32 @@
+---
+import Logo from "./Logo.astro";
+import { site } from "../lib/site";
+const year = new Date().getFullYear();
+const cols = [
+  { title: "Proizvod", links: [["Kako radi", "/kako-radi"], ["Cene", "/cene"], ["Česta pitanja", "/pitanja"]] },
+  { title: "Firma", links: [["O nama", "/o-nama"], ["Kontakt", "/o-nama#kontakt"]] },
+  { title: "Pravno", links: [["Politika privatnosti", "/privatnost"], ["Uslovi korišćenja", "/uslovi"]] },
+];
+---
+<footer class="bg-ink text-soft">
+  <div class="container-x flex flex-col gap-10 pt-14 pb-9">
+    <div class="flex flex-wrap justify-between gap-10">
+      <div data-reveal="up" class="flex max-w-[360px] flex-[1_1_280px] flex-col gap-3">
+        <Logo dark />
+        <p class="text-[15px] leading-relaxed">AI pomoćnik za preprodavce i sve koji prodaju polovne stvari na prostoru bivše Jugoslavije.</p>
+      </div>
+      <div class="flex flex-wrap gap-14">
+        {cols.map((c, i) => (
+          <div data-reveal="up" style={`--d:${100 + i * 100}ms`} class="flex flex-col gap-0 text-[15px] lg:gap-2.5">
+            <span class="font-semibold text-white">{c.title}</span>
+            {c.links.map(([label, href]) => <a href={href} class="py-2.5 text-soft no-underline underline-offset-4 transition-colors lg:py-0 hover:text-white hover:underline">{label}</a>)}
+          </div>
+        ))}
+      </div>
+    </div>
+    <div class="flex flex-wrap justify-between gap-3 border-t border-[#3a3a3a] pt-5 text-[13px] text-[#a8a8a8]">
+      <span>© {year} {site.company.name}. Sva prava zadržana.</span>
+      <span>Procene cena su okvirne i nisu garantovana prodajna cena.</span>
+    </div>
+  </div>
+</footer>
