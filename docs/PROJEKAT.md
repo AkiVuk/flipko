@@ -154,7 +154,8 @@ supabase db reset                    # primenjuje migracije
 ### 6.1 Faza 1b – doterivanje landinga (1–2 slobodna dana)
 1. **Resend** (resend.com): verifikuj domen, pa u env dodaj `RESEND_API_KEY`, `EMAIL_FROM`
    (npr. `Flipko <zdravo@tvojdomen.rs>`) i `CONTACT_NOTIFY_TO` (tvoj email). Kod je već napisan
-   (`src/lib/email.ts`): nova prijava na listu dobija „Na listi si“, a ti dobijaš svaku kontakt poruku.
+   (`src/lib/email.ts`): nova prijava na listu dobija „Na listi si“, a ti dobijaš svaku kontakt poruku
+   i obaveštenje o svakoj novoj prijavi na listu (email, zemlja, izvor, ukupno na listi).
    Bez ovih promenljivih forme rade normalno, samo se email preskače.
 2. **Analitika:** Plausible (bez kolačića) – jedna `<script>` linija u `layouts/Base.astro`.
 3. **Pravi rate-limit:** trenutni je u memoriji (dovoljno za start). Kad krene saobraćaj → Upstash Redis.

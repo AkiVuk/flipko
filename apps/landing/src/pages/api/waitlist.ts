@@ -1,8 +1,8 @@
 import type { APIRoute } from "astro";
-import { waitlistSchema } from "@flipko/shared";
+import { COUNTRY_NAMES, waitlistSchema } from "@flipko/shared";
 import { supabaseAdmin } from "../../lib/supabase";
 import { sendEmail } from "../../lib/email";
-import { json, readBody, rateLimited, wantsJson } from "../../lib/forms";
+import { env, json, readBody, rateLimited, wantsJson } from "../../lib/forms";
 import { site } from "../../lib/site";
 
 export const prerender = false;
@@ -47,7 +47,24 @@ export const POST: APIRoute = async ({ request, clientAddress, redirect }) => {
   }
 
   if (inserted) {
-    await sendEmail({
+    // Obaveštenje tebi o novoj prijavi (na istu adresu kao kontakt poruke) + potvrda prijavljenom – paralelno
+    const notifyTo = env("CONTACT_NOTIFY_TO");
+    const notify = async () => {
+      if (!notifyTo) return;
+      const { count } = await supabaseAdmin().from("waitlist").select("id", { count: "exact", head: true });
+      await sendEmail({
+        to: notifyTo,
+        replyTo: email,
+        subject: `[${site.name} lista] Nova prijava – ${email}`,
+        text: [
+          `Email: ${email}`,
+          `Zemlja: ${country ? COUNTRY_NAMES[country] : "nije izabrana"}`,
+          `Izvor: ${source || "nije naveden"}`,
+          ...(count != null ? ["", `Ukupno na listi: ${count}`] : []),
+        ].join("\n"),
+      });
+    };
+    const confirm = sendEmail({
       to: email,
       subject: `Na listi si – ${site.name}`,
       text: [
@@ -61,6 +78,7 @@ export const POST: APIRoute = async ({ request, clientAddress, redirect }) => {
         `Tim ${site.nameGen}`,
       ].join("\n"),
     });
+    await Promise.all([confirm, notify().catch((e) => console.error("[waitlist] obaveštenje", e))]);
   }
 
   return wantsJson(request) ? json({ ok: true }) : redirect("/?lista=ok#lista", 303);
