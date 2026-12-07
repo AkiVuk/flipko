@@ -153,7 +153,7 @@ supabase db reset                    # primenjuje migracije
 
 ### 6.1 Faza 1b – doterivanje landinga (1–2 slobodna dana)
 1. **Resend** (resend.com): verifikuj domen, pa u env dodaj `RESEND_API_KEY`, `EMAIL_FROM`
-   (npr. `Flipko <zdravo@tvojdomen.rs>`) i `CONTACT_NOTIFY_TO` (tvoj email). Kod je već napisan
+   (`Flipko <zdravo@tryflipko.com>`, domen potvrđen; DNS zapisi su u Vercel DNS-u) i `CONTACT_NOTIFY_TO` (tvoj email). Kod je već napisan
    (`src/lib/email.ts`): nova prijava na listu dobija „Na listi si“, a ti dobijaš svaku kontakt poruku
    i obaveštenje o svakoj novoj prijavi na listu (email, zemlja, izvor, ukupno na listi).
    Bez ovih promenljivih forme rade normalno, samo se email preskače.
