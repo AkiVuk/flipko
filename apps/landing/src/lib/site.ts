@@ -25,8 +25,8 @@ export const site = {
   },
 
   contact: {
-    email: "[EMAIL]",
-    privacyEmail: "[EMAIL ZA PRIVATNOST]",
+    email: "zdravo@tryflipko.com",
+    privacyEmail: "zdravo@tryflipko.com",
     replyDays: "[BROJ]",
   },
 
