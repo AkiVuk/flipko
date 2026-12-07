@@ -157,7 +157,8 @@ supabase db reset                    # primenjuje migracije
    (`src/lib/email.ts`): nova prijava na listu dobija „Na listi si“, a ti dobijaš svaku kontakt poruku
    i obaveštenje o svakoj novoj prijavi na listu (email, zemlja, izvor, ukupno na listi).
    Bez ovih promenljivih forme rade normalno, samo se email preskače.
-2. **Analitika:** Plausible (bez kolačića) – jedna `<script>` linija u `layouts/Base.astro`.
+2. **Analitika:** Vercel Web Analytics (`@vercel/analytics`, bez kolačića) je u `layouts/Base.astro`.
+   Uključi je u Vercel → projekat → Analytics → Enable; podaci se vide tamo. Lokalno se ništa ne šalje.
 3. **Pravi rate-limit:** trenutni je u memoriji (dovoljno za start). Kad krene saobraćaj → Upstash Redis.
 4. **Izvoz liste:** Supabase Studio → tabela `waitlist` → Export CSV (za newsletter alat).
 

@@ -44,10 +44,10 @@ export const site = {
     minAge: "[16/18]",
     priceChangeNoticeDays: "[30]",
     processors: {
-      hosting: "[HOSTING / BAZA – npr. Supabase]",
+      hosting: "Supabase (baza) i Vercel (sajt)",
       ai: "[AI SERVIS]",
-      email: "[EMAIL SERVIS]",
-      analytics: "[ANALITIKA / PRAĆENJE GREŠAKA]",
+      email: "Resend",
+      analytics: "Vercel Web Analytics – anonimna statistika poseta, bez kolačića",
     },
   },
 } as const;
