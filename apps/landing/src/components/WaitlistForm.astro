@@ -19,6 +19,8 @@ const { source, button = "Prijavi me", id } = Astro.props;
 </div>
 
 <script>
+  import { withCampaign } from "../lib/source";
+
   document.querySelectorAll<HTMLElement>("[data-waitlist]").forEach((root) => {
     const form = root.querySelector("form")!;
     const msg = root.querySelector<HTMLElement>("[data-msg]")!;
@@ -27,6 +29,7 @@ const { source, button = "Prijavi me", id } = Astro.props;
       e.preventDefault();
       btn.disabled = true;
       const data = Object.fromEntries(new FormData(form).entries());
+      data.source = withCampaign(String(data.source ?? "")); // npr. „tiktok/hero“ ako je došao sa ?src=tiktok
       try {
         const res = await fetch(form.action, {
           method: "POST",

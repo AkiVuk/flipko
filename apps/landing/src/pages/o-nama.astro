@@ -10,8 +10,8 @@ const c = site.company;
       <div class="flex min-w-0 flex-[1_1_420px] flex-col gap-5">
         <span data-reveal="up" class="pill !bg-lime">O nama</span>
         <h1 data-reveal="up" style="--d:100ms" class="h1-sm">Pravimo alat koji nam je falio.</h1>
-        <!-- TODO: tvoja priča -->
-        <p data-reveal="up" style="--d:200ms" class="text-lg leading-[1.6] text-body">[TVOJA PRIČA: ko si, odakle si i zašto praviš {site.name}. Na primer: „Ja sam [IME], programer iz [GRAD]. Posle godina kupovanja po buvljacima shvatio sam da ne postoji jednostavan način da saznaš koliko nešto vredi kod nas…“]</p>
+        <!-- Kasnije možeš ovde staviti svoju priču: ko si, odakle si i zašto praviš aplikaciju -->
+        <p data-reveal="up" style="--d:200ms" class="text-lg leading-[1.6] text-body">Svako ko je nešto prodavao preko oglasa zna to pitanje: koliko da tražim? Strani alati ne poznaju naše tržište ni naše cene, a domaćeg nije bilo. Zato pravimo {site.name} – da za par sekundi saznaš koliko nešto realno vredi kod nas i dobiješ oglas spreman za objavu.</p>
         <p data-reveal="up" style="--d:280ms" class="text-lg leading-[1.6] text-body">{site.name} je mali, nezavisan projekat. Gradimo ga zajedno sa prvim korisnicima, zato nam je svaka poruka važna.</p>
         <div class="mt-2 grid grid-cols-[repeat(auto-fit,minmax(min(180px,100%),1fr))] gap-3">
           <div data-reveal="up" style="--d:380ms" class="lift rounded-[18px] border-[1.5px] border-ink bg-white p-[18px]"><div class="font-semibold">Iskreno</div><div class="mt-1 text-sm text-muted">Kažemo i šta ne znamo.</div></div>
@@ -40,9 +40,9 @@ const c = site.company;
 
   <section class="container-x py-14 md:py-[88px]">
     <dl data-reveal="up" class="flex flex-wrap justify-between gap-6 rounded-[28px] bg-ink p-6 sm:p-9 text-white">
-      <div class="flex flex-col gap-1.5"><dt class="text-[13px] font-semibold text-[#a8a8a8]">FIRMA</dt><dd>{c.name}</dd></div>
-      <div class="flex flex-col gap-1.5"><dt class="text-[13px] font-semibold text-[#a8a8a8]">ADRESA</dt><dd>{c.address}</dd></div>
-      <div class="flex flex-col gap-1.5"><dt class="text-[13px] font-semibold text-[#a8a8a8]">MATIČNI BROJ / PIB</dt><dd>{c.mb} / {c.pib}</dd></div>
+      {c.name && <div class="flex flex-col gap-1.5"><dt class="text-[13px] font-semibold text-[#a8a8a8]">FIRMA</dt><dd>{c.name}</dd></div>}
+      {c.address && <div class="flex flex-col gap-1.5"><dt class="text-[13px] font-semibold text-[#a8a8a8]">ADRESA</dt><dd>{c.address}</dd></div>}
+      {c.mb && <div class="flex flex-col gap-1.5"><dt class="text-[13px] font-semibold text-[#a8a8a8]">MATIČNI BROJ / PIB</dt><dd>{c.mb} / {c.pib}</dd></div>}
       <div class="flex flex-col gap-1.5"><dt class="text-[13px] font-semibold text-[#a8a8a8]">EMAIL</dt><dd>{site.contact.email}</dd></div>
     </dl>
   </section>

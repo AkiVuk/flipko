@@ -18,6 +18,8 @@ Tržišta: svih 6 bivših republika (RS, HR, BA, ME, SI, MK), bez Kosova – odl
 - Sav tekst za korisnike je na **srpskom latinici**, obraćanje sa „ti“, kratko i iskreno.
 - Nikad ne tvrdi da je procena garantovana; uvek „okvirna“.
 - Placeholderi su u obliku `[OVAKO]` i žive u `apps/landing/src/lib/site.ts` – ne hardkoduj ih po stranicama.
+- **Na sajtu nikad ne navodi imena servisa** koje koristimo (hosting, baza, AI, email, analitika, plaćanje) – ni u
+  politici privatnosti. Samo kategorije („AI servis“, „servis za slanje emailova“) – odluka vlasnika.
 - Ime brenda uvek iz `site.name` / `site.nameGen` (Flipka) / `site.nameIns` (Flipkom).
 - Dizajn: koristi tokene iz `src/styles/global.css` (`ink`, `paper`, `lime`, `body`, `muted`…) i klase
   `.btn .btn-dark .btn-outline .btn-lime .card .h2 .eyebrow .faq .lift .link-arrow`. Ivice `border-ink`,

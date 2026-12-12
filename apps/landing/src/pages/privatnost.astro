@@ -1,20 +1,20 @@
 ---
 import LegalPage from "../components/LegalPage.astro";
 import { site } from "../lib/site";
-const { company: c, contact, legal, pricing } = site;
+const { company: c, contact, legal } = site;
 ---
 <LegalPage title="Politika privatnosti">
   <p>Ova politika objašnjava koje podatke {site.name} prikuplja, zašto, koliko dugo ih čuva i koja prava imaš. Primenjujemo Opštu uredbu o zaštiti podataka (GDPR) i Zakon o zaštiti podataka o ličnosti Republike Srbije.</p>
 
   <h2>1. Ko je rukovalac podacima</h2>
-  <p>{c.name}, {c.address}, matični broj {c.mb}, PIB {c.pib}. Za sva pitanja o podacima piši na {contact.privacyEmail}.</p>
+  <p>{c.name ? `${c.name}, ${c.address}, matični broj ${c.mb}, PIB ${c.pib}.` : `Tim ${site.nameGen}.`} Za sva pitanja o podacima piši na {contact.privacyEmail}.</p>
 
   <h2>2. Koje podatke prikupljamo</h2>
   <ul>
     <li><strong>Podaci o nalogu:</strong> email adresa, ime ako ga uneseš, način prijave (email, Google ili Apple).</li>
     <li><strong>Fotografije i opisi predmeta</strong> koje pošalješ na analizu.</li>
     <li><strong>Prijavljene prodaje:</strong> cena, država i platforma koje dobrovoljno uneseš.</li>
-    <li><strong>Podaci o pretplati:</strong> vrsta plana i status. Podatke o kartici ne vidimo – njih obrađuju App Store, Google Play ili {pricing.paymentProvider}.</li>
+    <li><strong>Podaci o pretplati:</strong> vrsta plana i status. Podatke o kartici ne vidimo – njih obrađuju App Store, Google Play ili platni servis preko kog plaćaš na webu.</li>
     <li><strong>Tehnički podaci:</strong> vrsta uređaja, verzija aplikacije, zemlja, izveštaji o greškama.</li>
     <li><strong>Lista čekanja i kontakt:</strong> email adresa koju ostaviš na sajtu i poruke koje nam pošalješ.</li>
   </ul>
@@ -31,10 +31,10 @@ const { company: c, contact, legal, pricing } = site;
   <h2>4. Ko još obrađuje podatke</h2>
   <p>Koristimo proverene pružaoce usluga koji podatke obrađuju samo po našem nalogu:</p>
   <ul>
-    <li>{legal.processors.hosting} – čuvanje naloga i fotografija</li>
-    <li>{legal.processors.ai} – analiza fotografija. Fotografije se ne koriste za treniranje njihovih modela, u skladu sa njihovim uslovima.</li>
-    <li>{legal.processors.email} – slanje emailova</li>
-    <li>{legal.processors.analytics}</li>
+    <li>hosting i baza podataka – čuvanje naloga i fotografija</li>
+    <li>AI servis – analiza fotografija. Fotografije se ne koriste za treniranje njegovih modela, u skladu sa uslovima tog servisa.</li>
+    <li>servis za slanje emailova</li>
+    <li>alat za anonimnu statistiku poseta, bez kolačića</li>
   </ul>
   <p>Neki od njih mogu obrađivati podatke van EU i Srbije. U tom slučaju koristimo standardne ugovorne klauzule ili druge zakonske mehanizme zaštite.</p>
 
@@ -50,7 +50,7 @@ const { company: c, contact, legal, pricing } = site;
   <p>Imaš pravo da zatražiš uvid, ispravku, brisanje, ograničenje obrade i prenos svojih podataka, kao i da se usprotiviš obradi i povučeš pristanak. Zahtev pošalji na {contact.privacyEmail} – odgovaramo u roku od 30 dana. Imaš i pravo pritužbe Povereniku za informacije od javnog značaja i zaštitu podataka o ličnosti (Srbija) ili nadzornom telu u svojoj državi.</p>
 
   <h2>7. Kolačići</h2>
-  <p>Sajt koristi samo neophodne kolačiće za rad. Za statistiku poseta koristimo Vercel Web Analytics, koji ne koristi kolačiće i ne prati te na drugim sajtovima – vidimo samo zbirne podatke (koje stranice se gledaju, iz koje zemlje i sa kog uređaja). Ako ikad uvedemo analitičke kolačiće, tražićemo tvoj pristanak.</p>
+  <p>Sajt koristi samo neophodne kolačiće za rad. Za statistiku poseta koristimo alat koji ne koristi kolačiće i ne prati te na drugim sajtovima – vidimo samo zbirne podatke (koje stranice se gledaju, iz koje zemlje i sa kog uređaja). Ako ikad uvedemo analitičke kolačiće, tražićemo tvoj pristanak.</p>
 
   <h2>8. Maloletnici</h2>
   <p>{site.name} je namenjen osobama starijim od {legal.minAge} godina. Ne prikupljamo svesno podatke mlađih osoba.</p>

@@ -34,7 +34,7 @@ const ogImage = new URL("/og.png", Astro.site);
     <meta property="og:image" content={ogImage} />
     <meta property="og:locale" content="sr_RS" />
     <meta name="twitter:card" content="summary_large_image" />
-    <!-- Vercel Web Analytics: bez kolačića; radi samo na Vercelu (uključi u Vercel → Analytics) -->
+    {/* Vercel Web Analytics: bez kolačića; radi samo na Vercelu (uključi u Vercel → Analytics). Komentar se ne šalje u HTML. */}
     <Analytics />
   </head>
   <body class="overflow-x-hidden">
@@ -50,5 +50,7 @@ const ogImage = new URL("/og.png", Astro.site);
 
 <script>
   import { initMotion } from "../lib/motion";
+  import { rememberSource } from "../lib/source";
+  rememberSource();
   initMotion();
 </script>

@@ -12,43 +12,38 @@ export const site = {
   description:
     "Flipko prepozna predmet sa fotografije, proceni koliko se prodaje kod nas i napiše oglas spreman za objavu. Za Srbiju, Hrvatsku, BiH, Crnu Goru, Sloveniju i Severnu Makedoniju.",
 
-  launchDate: "[PLANIRANI DATUM]",
+  launchDate: "Planiramo proleće 2027.",
 
   pricing: {
-    freeScansPerMonth: "[BROJ]",
-    freeSavedItems: "[BROJ]",
-    proMonthly: "[CENA]",
-    proYearly: "[CENA/GOD]",
-    yearlySaving: "[UŠTEDA]",
-    paymentProvider: "[PLATNI SERVIS]",
-    refundPolicy: "[USLOVI POVRAĆAJA – npr. 14 dana]",
+    freeScansPerMonth: "10",
+    freeSavedItems: "20",
+    proMonthly: "4,99 €",
+    proYearly: "49 €",
+    yearlySaving: "2 meseca gratis",
+    refundPolicy: "Imaš 14 dana od uplate da tražiš povraćaj novca",
   },
 
   contact: {
     email: "zdravo@tryflipko.com",
     privacyEmail: "zdravo@tryflipko.com",
-    replyDays: "[BROJ]",
+    replyDays: "2",
   },
 
+  // Podaci firme: dok su prazni, sajt ih ne prikazuje (footer, O nama, Privatnost, Uslovi).
+  // Kad otvoriš firmu, samo ih upiši ovde.
   company: {
-    name: "[NAZIV FIRME]",
-    address: "[ADRESA, GRAD]",
-    mb: "[MB]",
-    pib: "[PIB]",
-    country: "[DRŽAVA]",
-    court: "[GRAD]",
+    name: "",
+    address: "",
+    mb: "",
+    pib: "",
+    country: "Republike Srbije",
+    court: "", // grad suda, npr. "Beogradu" (lokativ)
   },
 
   legal: {
-    lastUpdated: "[DATUM]",
-    minAge: "[16/18]",
-    priceChangeNoticeDays: "[30]",
-    processors: {
-      hosting: "Supabase (baza) i Vercel (sajt)",
-      ai: "[AI SERVIS]",
-      email: "Resend",
-      analytics: "Vercel Web Analytics – anonimna statistika poseta, bez kolačića",
-    },
+    lastUpdated: "12. decembar 2026.",
+    minAge: "16",
+    priceChangeNoticeDays: "30",
   },
 } as const;
 

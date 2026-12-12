@@ -81,14 +81,20 @@ export const scanResultSchema = z.object({
     attributes: z.record(z.string(), z.string()).default({}), // veličina, boja, materijal...
     missing: z.array(z.string()).default([]), // šta korisnik treba da unese ručno
   }),
-  price: z.object({
-    currency: z.enum(["RSD", "EUR", "BAM", "MKD"]),
-    low: z.number().nonnegative(),
-    high: z.number().nonnegative(),
-    suggested: z.number().nonnegative(),
-    confidence: z.enum(["niska", "srednja", "visoka"]),
-    basis: z.enum(["ai", "ai+prodaje"]), // da li je procena koristila prijavljene prodaje
-  }),
+  price: z
+    .object({
+      currency: z.enum(["RSD", "EUR", "BAM", "MKD"]),
+      low: z.number().nonnegative(),
+      high: z.number().nonnegative(),
+      suggested: z.number().nonnegative(),
+      confidence: z.enum(["niska", "srednja", "visoka"]),
+      basis: z.enum(["ai", "ai+prodaje"]), // da li je procena koristila prijavljene prodaje
+    })
+    // AI ume da vrati nelogičan raspon – takav odgovor odbijamo umesto da ga pokažemo korisniku
+    .refine((p) => p.low <= p.suggested && p.suggested <= p.high, {
+      message: "Cena mora biti u rasponu: najniža ≤ predložena ≤ najviša.",
+      path: ["suggested"],
+    }),
   listing: z.object({
     language: z.enum(LANGUAGES),
     title: z.string().max(80),

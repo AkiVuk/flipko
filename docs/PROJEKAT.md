@@ -161,6 +161,9 @@ supabase db reset                    # primenjuje migracije
    Uključi je u Vercel → projekat → Analytics → Enable; podaci se vide tamo. Lokalno se ništa ne šalje.
 3. **Pravi rate-limit:** trenutni je u memoriji (dovoljno za start). Kad krene saobraćaj → Upstash Redis.
 4. **Izvoz liste:** Supabase Studio → tabela `waitlist` → Export CSV (za newsletter alat).
+5. **Odakle dolaze prijave:** dodaj `?src=` u link koji deliš, npr. `https://www.tryflipko.com/?src=tiktok`
+   (radi i `utm_source`). Izvor se pamti za celu posetu (`src/lib/source.ts`) i upisuje u `waitlist.source`
+   kao `tiktok/hero` (kampanja / mesto forme). Pregled: Supabase → `waitlist` → grupisanje po `source`.
 
 ### 6.2 Faza 2 – mobilna aplikacija (≈ 8–10 nedelja po 12–18 h)
 

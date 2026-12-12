@@ -14,14 +14,14 @@ const steps = [
 
 const audiences = [
   { title: "Preprodavci", text: "Na buvljaku za par sekundi proveriš da li se kupovina isplati – pre nego što platiš.", icon: '<path d="M3 17l6-6 4 4 8-8"></path><path d="M14 7h7v7"></path>' },
-  { title: "Čišćenje ormara", text: "Ne znaš koliko da tražiš? Flipko ti kaže realnu cenu i napiše oglas umesto tebe.", icon: '<path d="M4 7h16l-1.5 12a2 2 0 0 1-2 1.8h-9a2 2 0 0 1-2-1.8z"></path><path d="M9 7V5a3 3 0 0 1 6 0v2"></path>' },
+  { title: "Čišćenje ormara", text: `Ne znaš koliko da tražiš? ${site.name} ti kaže realnu cenu i napiše oglas umesto tebe.`, icon: '<path d="M4 7h16l-1.5 12a2 2 0 0 1-2 1.8h-9a2 2 0 0 1-2-1.8z"></path><path d="M9 7V5a3 3 0 0 1 6 0v2"></path>' },
   { title: "Kolekcionari", text: "Ploče, igračke, stari aparati – sačuvaj kolekciju i prati koliko vredi.", icon: '<circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="3"></circle>' },
 ];
 
 const honest = [
   ["Procena nije garancija", "Dajemo okvirni raspon. Krajnja cena zavisi od stanja, sezone i kupca."],
   ["AI ponekad pogreši", "Retke, ručno rađene ili oštećene stvari teže je prepoznati. Uvek proveri rezultat."],
-  ["Ne prodajemo umesto tebe", "Flipko nije oglasnik. Oglas sam objavljuješ gde želiš."],
+  ["Ne prodajemo umesto tebe", `${site.name} nije oglasnik. Oglas sam objavljuješ gde želiš.`],
   ["Otkaz u bilo kom trenutku", "Bez ugovora i skrivenih troškova."],
 ];
 ---

@@ -14,7 +14,7 @@ const { company: c, contact, legal, pricing } = site;
   </div>
 
   <h2>1. O usluzi</h2>
-  <p>{site.name} je aplikacija i web servis koji pomoću veštačke inteligencije prepoznaje predmete sa fotografija, daje okvirnu procenu cene i priprema tekst oglasa. Uslugu pruža {c.name}, {c.address}, PIB {c.pib}. Korišćenjem {site.nameGen} prihvataš ove uslove.</p>
+  <p>{site.name} je aplikacija i web servis koji pomoću veštačke inteligencije prepoznaje predmete sa fotografija, daje okvirnu procenu cene i priprema tekst oglasa. {c.name && `Uslugu pruža ${c.name}, ${c.address}, PIB ${c.pib}. `}Korišćenjem {site.nameGen} prihvataš ove uslove.</p>
 
   <h2>2. Nalog</h2>
   <p>Za korišćenje je potrebno da imaš najmanje {legal.minAge} godina. Odgovoran si za tačnost podataka i čuvanje pristupa nalogu. Nalog možeš obrisati u bilo kom trenutku u podešavanjima.</p>
@@ -45,5 +45,5 @@ const { company: c, contact, legal, pricing } = site;
   <p>Možemo suspendovati nalog koji krši ove uslove, uz obaveštenje osim kad zakon ili bezbednost to ne dozvoljavaju.</p>
 
   <h2>10. Merodavno pravo</h2>
-  <p>Na ove uslove primenjuje se pravo {c.country}. Za sporove je nadležan sud u {c.court}, ne dirajući prava potrošača iz tvoje države. Kontakt: {contact.email}.</p>
+  <p>Na ove uslove primenjuje se pravo {c.country}.{c.court && ` Za sporove je nadležan sud u ${c.court}.`} To ne umanjuje prava potrošača iz tvoje države. Kontakt: {contact.email}.</p>
 </LegalPage>
